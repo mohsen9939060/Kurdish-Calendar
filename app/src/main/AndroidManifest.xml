@@ -4,6 +4,7 @@
     <!-- No permissions in v0.1.0: the app is fully offline. -->
 
     <application
+        android:name=".KurdishCalendarApp"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"

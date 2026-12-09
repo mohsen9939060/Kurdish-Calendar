@@ -1,0 +1,175 @@
+package app.kurdishcalendar.ui.settings
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.dp
+import app.kurdishcalendar.R
+import app.kurdishcalendar.core.settings.AppLanguage
+import app.kurdishcalendar.core.settings.AppSettings
+import app.kurdishcalendar.core.settings.AppTheme
+import app.kurdishcalendar.ui.theme.ThemePalette
+import app.kurdishcalendar.ui.theme.paletteFor
+
+@StringRes
+private fun AppLanguage.labelRes(): Int = when (this) {
+    AppLanguage.CKB -> R.string.language_ckb
+    AppLanguage.KMR -> R.string.language_kmr
+}
+
+@StringRes
+private fun AppTheme.labelRes(): Int = when (this) {
+    AppTheme.NEWROZ -> R.string.theme_newroz
+    AppTheme.XOR -> R.string.theme_xor
+    AppTheme.EZMAN -> R.string.theme_ezman
+    AppTheme.SHAW -> R.string.theme_shaw
+    AppTheme.ZAGROS -> R.string.theme_zagros
+}
+
+/** Settings screen: language and theme pickers. */
+@Composable
+fun SettingsScreen(
+    settings: AppSettings,
+    saveFailed: Boolean,
+    onSelectLanguage: (AppLanguage) -> Unit,
+    onSelectTheme: (AppTheme) -> Unit,
+    onBack: () -> Unit,
+) {
+    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        Row(
+            Modifier.fillMaxWidth().padding(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back))
+            }
+            Text(
+                text = stringResource(R.string.settings_title),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(horizontal = 8.dp).semantics { heading() },
+            )
+        }
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+        ) {
+            if (saveFailed) {
+                Text(
+                    text = stringResource(R.string.save_failed),
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(bottom = 8.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            }
+            SectionTitle(R.string.language_title)
+            AppLanguage.entries.forEach { language ->
+                OptionRow(
+                    selected = language == settings.language,
+                    label = stringResource(language.labelRes()),
+                    onClick = { onSelectLanguage(language) },
+                )
+            }
+            SectionTitle(R.string.theme_title)
+            AppTheme.entries.forEach { theme ->
+                OptionRow(
+                    selected = theme == settings.theme,
+                    label = stringResource(theme.labelRes()),
+                    onClick = { onSelectTheme(theme) },
+                    leading = { ThemeSwatch(paletteFor(theme)) },
+                )
+            }
+            Spacer(Modifier.size(24.dp))
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(@StringRes title: Int) {
+    Text(
+        text = stringResource(title),
+        style = MaterialTheme.typography.titleMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.padding(top = 20.dp, bottom = 8.dp).semantics { heading() },
+    )
+}
+
+/** One selectable row (radio semantics, at least 56dp tall, whole row is the touch target). */
+@Composable
+private fun OptionRow(
+    selected: Boolean,
+    label: String,
+    onClick: () -> Unit,
+    leading: (@Composable () -> Unit)? = null,
+) {
+    val selectedText = stringResource(R.string.state_selected)
+    val rowColor = if (selected) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.background
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(rowColor)
+            .selectable(selected = selected, onClick = onClick, role = Role.RadioButton)
+            .semantics { if (selected) stateDescription = selectedText }
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Start,
+    ) {
+        RadioButton(selected = selected, onClick = null)
+        Spacer(Modifier.width(12.dp))
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(12.dp))
+        }
+        Text(text = label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    }
+}
+
+/** Small preview circle: theme background with the primary color inside. */
+@Composable
+private fun ThemeSwatch(palette: ThemePalette) {
+    Box(
+        modifier = Modifier
+            .size(32.dp)
+            .clip(CircleShape)
+            .background(palette.background)
+            .border(2.dp, palette.outline, CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(14.dp).clip(CircleShape).background(palette.primary))
+    }
+}

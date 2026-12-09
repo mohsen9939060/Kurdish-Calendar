@@ -1,7 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Default resources = Sorani Kurdish (ckb, RTL). -->
+<!-- Default resources = Sorani Kurdish (ckb, RTL). Also the fallback for missing Kurmanji strings. -->
 <resources>
     <string name="app_name">ڕۆژژمێری کوردی</string>
     <string name="home_title">ڕۆژژمێری کوردی</string>
-    <string name="home_subtitle">بنەمای پڕۆژە ئامادەیە. هەنگاوی دواتر: تەم و زمان.</string>
+    <string name="home_subtitle">ڕۆژژمێرەکە لە هەنگاوە داهاتووەکاندا دێت.</string>
+    <string name="settings_title">ڕێکخستنەکان</string>
+    <string name="back">گەڕانەوە</string>
+    <string name="loading">چاوەڕێ بکە…</string>
+    <string name="language_title">زمان</string>
+    <string name="theme_title">ڕووکار</string>
+    <string name="language_ckb">کوردیی سۆرانی</string>
+    <string name="language_kmr">Kurmancî</string>
+    <string name="theme_newroz">نەورۆز</string>
+    <string name="theme_xor">خۆر</string>
+    <string name="theme_ezman">ئاسمان</string>
+    <string name="theme_shaw">شەو</string>
+    <string name="theme_zagros">زاگرۆس</string>
+    <string name="state_selected">هەڵبژێردراو</string>
+    <string name="save_failed">هەڵگرتن سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.</string>
 </resources>

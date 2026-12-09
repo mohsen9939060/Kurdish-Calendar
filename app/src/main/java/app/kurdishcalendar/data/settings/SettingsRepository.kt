@@ -1,0 +1,50 @@
+package app.kurdishcalendar.data.settings
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import app.kurdishcalendar.core.settings.AppLanguage
+import app.kurdishcalendar.core.settings.AppSettings
+import app.kurdishcalendar.core.settings.AppTheme
+import java.io.IOException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.map
+
+private val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+/** Reads and writes user settings. Data never leaves the device. */
+class SettingsRepository(context: Context) {
+    private val store = context.applicationContext.settingsDataStore
+
+    private object Keys {
+        val language = stringPreferencesKey("language")
+        val theme = stringPreferencesKey("theme")
+    }
+
+    /** Emits settings on every change. Unreadable storage yields defaults instead of crashing. */
+    val settings: Flow<AppSettings> = store.data
+        .catch { error ->
+            if (error is IOException) emit(emptyPreferences()) else throw error
+        }
+        .map { prefs ->
+            AppSettings(
+                language = AppLanguage.fromTag(prefs[Keys.language]),
+                theme = AppTheme.fromId(prefs[Keys.theme]),
+            )
+        }
+
+    /** Persists the language. Throws [IOException] if the write fails. */
+    suspend fun setLanguage(language: AppLanguage) {
+        store.edit { it[Keys.language] = language.tag }
+    }
+
+    /** Persists the theme. Throws [IOException] if the write fails. */
+    suspend fun setTheme(theme: AppTheme) {
+        store.edit { it[Keys.theme] = theme.id }
+    }
+}

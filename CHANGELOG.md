@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 - Themes, language, settings
+- Five themes (3 light, 2 dark) from central HSL tokens, WCAG contrast verified by unit tests.
+- In-app language switch (Sorani RTL / Kurmanji LTR), independent of system language.
+- Vazirmatn font (SIL OFL) bundled.
+- Settings screen; choices stored on device with DataStore; loading and save-error states.
+
 ## 0.1.1 - CI fix
 - Removed android-actions/setup-android (fails: package 'tools' not found); use the runner's preinstalled SDK.
 

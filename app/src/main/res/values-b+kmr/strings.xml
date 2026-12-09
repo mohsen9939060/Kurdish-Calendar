@@ -3,5 +3,19 @@
 <resources>
     <string name="app_name">Salnameya Kurdî</string>
     <string name="home_title">Salnameya Kurdî</string>
-    <string name="home_subtitle">Bingeha proje amade ye. Gava din: tema û ziman.</string>
+    <string name="home_subtitle">Salname di gavên pêş de tê.</string>
+    <string name="settings_title">Mîheng</string>
+    <string name="back">Vegere</string>
+    <string name="loading">Tê barkirin…</string>
+    <string name="language_title">Ziman</string>
+    <string name="theme_title">Tema</string>
+    <string name="language_ckb">کوردیی سۆرانی</string>
+    <string name="language_kmr">Kurmancî</string>
+    <string name="theme_newroz">Newroz</string>
+    <string name="theme_xor">Roj</string>
+    <string name="theme_ezman">Ezman</string>
+    <string name="theme_shaw">Şev</string>
+    <string name="theme_zagros">Zagros</string>
+    <string name="state_selected">Hilbijartî</string>
+    <string name="save_failed">Tomar kirin neserkeftî bû. Dîsa biceribîne.</string>
 </resources>
