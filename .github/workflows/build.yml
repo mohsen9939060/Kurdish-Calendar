@@ -23,8 +23,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+      # The ubuntu runner already ships the Android SDK (ANDROID_HOME).
+      # We only accept licenses and make sure the needed packages exist.
+      # (android-actions/setup-android@v3 was removed: it fails with "Failed to find package 'tools'".)
+      - name: Prepare Android SDK
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0"
 
       # Installs the pinned Gradle version (no gradle-wrapper.jar in the repo) and caches Gradle data.
       - name: Set up Gradle

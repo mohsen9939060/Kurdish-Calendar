@@ -83,12 +83,13 @@ ol.steps>li::before{content:counter(s);position:absolute;right:0;top:4px;width:3
 <main>
 <header class="hero">
  <h1>Kurdish-Calendar</h1>
- <p>ڕۆژژمێری کوردی — راهنمای نصب، ساخت و عیب‌یابی · نسخه 0.1.0</p>
+ <p>ڕۆژژمێری کوردی — راهنمای نصب، ساخت و عیب‌یابی · نسخه 0.1.1</p>
 </header>
 
 <section id="new">
-<h2>🆕 چه چیزی در این نسخه جدید است (0.1.0)</h2>
+<h2>🆕 چه چیزی در این نسخه جدید است (0.1.1)</h2>
 <ul>
+ <li><b>0.1.1:</b> رفع خطای CI؛ مرحله‌ی setup-android حذف شد و از SDK آماده‌ی GitHub استفاده می‌شود.</li>
  <li>پایه پروژه: Kotlin + Jetpack Compose، minSdk 26 (اندروید ۸.۰ به بالا).</li>
  <li>GitHub Actions: اجرای تست‌های واحد و ساخت APK برای هر ABI و یک APK universal.</li>
  <li>توکن‌های رنگ مرکزی با HSL و یک تبدیل‌گر تست‌شده.</li>
@@ -125,12 +126,12 @@ git config --global user.email "you@example.com"</code></pre>
 <section id="repo">
 <h2>ساخت ریپو و push</h2>
 <p>ابتدا روی github.com ریپوی عمومی با نام <code>Kurdish-Calendar</code> بسازید. سپس:</p>
-<pre><code>unzip Kurdish-Calendar-v0.1.0.zip
+<pre><code>unzip Kurdish-Calendar-v0.1.1.zip
 cd Kurdish-Calendar
 git init -b main
 git status
 git add .
-git commit -m "feat: project foundation v0.1.0"
+git commit -m "feat: project foundation v0.1.1"
 git remote add origin https://github.com/YOUR_USER/Kurdish-Calendar.git
 git push -u origin main</code></pre>
 <div class="box note"><b>برای نسخه‌های بعدی</b>ZIP جدید را داخل همان پوشه باز کنید (جایگزین فایل‌ها)، بعد: <code>git status</code>، <code>git add .</code>، <code>git commit -m "..."</code>، <code>git push</code>. دستور <code>git init</code> و <code>remote add</code> فقط بار اول لازم‌اند.</div>
@@ -186,6 +187,7 @@ git push -u origin main</code></pre>
 <tr><td>Actions اجرا نشد</td><td>Actions برای ریپو غیرفعال است</td><td>Settings ← Actions ← Allow all actions. یا Run workflow دستی.</td></tr>
 <tr><td>خطا در مرحله Unit tests</td><td>باگ کد یا تست</td><td>لاگ مرحله را کپی و برای من بفرستید.</td></tr>
 <tr><td>خطای Could not resolve …</td><td>مشکل موقت شبکه یا نسخه وابستگی</td><td>Re-run jobs؛ اگر تکرار شد لاگ را بفرستید.</td></tr>
+<tr><td>خطای <code>Failed to find package 'tools'</code> در setup-android</td><td>اکشن قدیمی با cmdline-tools جدید ناسازگار است</td><td>در نسخه 0.1.1 رفع شده؛ مرحله‌ی «Prepare Android SDK» جایگزین آن است.</td></tr>
 <tr><td>Artifact پیدا نمی‌شود</td><td>build قرمز شده</td><td>اول خطای build را برطرف کنید.</td></tr>
 <tr><td>APK نصب نمی‌شود: App not installed</td><td>نسخه‌ی با امضای دیگر روی گوشی هست</td><td>نسخه‌ی قبلی را حذف و دوباره نصب کنید.</td></tr>
 <tr><td>گوشی «parse error» می‌دهد</td><td>اندروید کمتر از ۸.۰ یا فایل ناقص</td><td>نسخه‌ی اندروید را بررسی و دوباره دانلود کنید.</td></tr>

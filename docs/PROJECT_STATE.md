@@ -3,7 +3,7 @@
 ## 1. خلاصه
 - اپ اندروید تقویم کوردی: مناسبت‌ها، رویدادهای تاریخی، تولد/درگذشت چهره‌های کورد؛ میلادی و قمری به‌عنوان ویژگی جانبی.
 - کاملاً آفلاین. زبان‌ها: سۆرانی (ckb, RTL) و کورمانجی (kmr, LTR).
-- نسخه فعلی: **0.1.0** (مرحله ۱) — تاریخ: 2026-12-09
+- نسخه فعلی: **0.1.1** (مرحله ۱ + رفع CI) — تاریخ: 2026-12-09
 
 ## 2. پلتفرم، زبان، فناوری، ترجیحات
 - Android فقط. Kotlin + Jetpack Compose + Material3. minSdk 26، target/compile 35.
@@ -25,7 +25,7 @@
 ## 4. نقشه فایل‌ها
 - settings.gradle.kts / build.gradle.kts / gradle.properties — تنظیمات Gradle
 - app/build.gradle.kts — ماژول اپ، ABI split
-- .github/workflows/build.yml — تست + APK
+- .github/workflows/build.yml — تست + APK (SDK آماده‌ی ران‌ر + sdkmanager)
 - app/src/main/java/app/kurdishcalendar/MainActivity.kt — صفحه موقت
 - .../core/color/HslColor.kt — تبدیل HSL→ARGB
 - .../ui/theme/Tokens.kt, Theme.kt — توکن رنگ و تم
@@ -53,7 +53,7 @@
 - مقادیر نسخه‌های وابستگی (AGP 8.7.3، Kotlin 2.0.21، Compose BOM 2024.10.01) از حافظه‌اند.
 
 ## 7. سؤال‌های باز / منتظر کاربر
-- ❓ نتیجه اولین build در Actions (موفق/خطا + لاگ).
+- ❓ نتیجه build نسخه 0.1.1 در Actions (موفق/خطا + لاگ).
 - ⏸ نمونه Manual.html (اختیاری).
 - ⏸ در مرحله ۱۰: keystore و GitHub Secrets.
 
@@ -61,4 +61,5 @@
 > «ok مرحله ۲» — تم‌ها، تعویض زبان با RTL/LTR، فونت، صفحه تنظیمات.
 
 ## 9. CHANGELOG کوتاه
+- 0.1.1: رفع خطای CI (حذف setup-android؛ استفاده از SDK آماده‌ی ران‌ر).
 - 0.1.0: پایه پروژه، CI، توکن HSL، i18n اولیه، مستندات.
