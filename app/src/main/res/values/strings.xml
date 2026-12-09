@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default resources = Sorani Kurdish (ckb, RTL). -->
+<resources>
+    <string name="app_name">ڕۆژژمێری کوردی</string>
+    <string name="home_title">ڕۆژژمێری کوردی</string>
+    <string name="home_subtitle">بنەمای پڕۆژە ئامادەیە. هەنگاوی دواتر: تەم و زمان.</string>
+</resources>

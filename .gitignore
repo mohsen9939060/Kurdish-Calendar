@@ -1,0 +1,19 @@
+# Gradle / Android build output
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# Signing material: NEVER commit. Use GitHub Secrets.
+*.jks
+*.keystore
+keystore*.b64
+keystore.properties
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+*.log

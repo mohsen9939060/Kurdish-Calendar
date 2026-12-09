@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Kurmanji Kurdish (kmr, LTR). -->
+<resources>
+    <string name="app_name">Salnameya Kurdî</string>
+    <string name="home_title">Salnameya Kurdî</string>
+    <string name="home_subtitle">Bingeha proje amade ye. Gava din: tema û ziman.</string>
+</resources>

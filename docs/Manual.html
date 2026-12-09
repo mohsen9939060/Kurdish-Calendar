@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="sabz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راهنمای Kurdish-Calendar</title>
+<style>
+/* Theme tokens: all colors are HSL variables. */
+:root, [data-theme="sabz"]{--bg:hsl(45 40% 97%);--panel:hsl(45 30% 99%);--text:hsl(200 15% 14%);--muted:hsl(200 10% 38%);--accent:hsl(145 60% 24%);--on-accent:hsl(0 0% 100%);--line:hsl(45 20% 86%);--code:hsl(200 20% 12%);--on-code:hsl(45 30% 92%);--note:hsl(210 60% 94%);--ok:hsl(140 45% 90%);--warn:hsl(42 90% 88%);--bad:hsl(355 70% 92%)}
+[data-theme="sor"]{--bg:hsl(355 40% 97%);--panel:hsl(0 0% 100%);--text:hsl(355 20% 14%);--muted:hsl(355 10% 40%);--accent:hsl(355 70% 38%);--on-accent:hsl(0 0% 100%);--line:hsl(355 20% 88%);--code:hsl(355 25% 12%);--on-code:hsl(355 30% 94%);--note:hsl(210 60% 94%);--ok:hsl(140 45% 90%);--warn:hsl(42 90% 88%);--bad:hsl(355 70% 92%)}
+[data-theme="zerd"]{--bg:hsl(48 70% 95%);--panel:hsl(48 60% 99%);--text:hsl(40 30% 14%);--muted:hsl(40 15% 38%);--accent:hsl(36 90% 30%);--on-accent:hsl(0 0% 100%);--line:hsl(45 40% 82%);--code:hsl(40 30% 12%);--on-code:hsl(48 50% 92%);--note:hsl(210 60% 94%);--ok:hsl(140 45% 90%);--warn:hsl(42 90% 86%);--bad:hsl(355 70% 92%)}
+[data-theme="tar"]{--bg:hsl(210 10% 15%);--panel:hsl(210 10% 19%);--text:hsl(210 10% 88%);--muted:hsl(210 8% 64%);--accent:hsl(145 45% 58%);--on-accent:hsl(210 10% 10%);--line:hsl(210 8% 28%);--code:hsl(210 12% 10%);--on-code:hsl(210 15% 88%);--note:hsl(210 30% 24%);--ok:hsl(140 25% 22%);--warn:hsl(42 35% 24%);--bad:hsl(355 30% 26%)}
+[data-theme="shin"]{--bg:hsl(200 45% 96%);--panel:hsl(200 40% 99%);--text:hsl(205 30% 14%);--muted:hsl(205 15% 38%);--accent:hsl(200 80% 30%);--on-accent:hsl(0 0% 100%);--line:hsl(200 25% 84%);--code:hsl(205 35% 12%);--on-code:hsl(200 30% 92%);--note:hsl(210 60% 93%);--ok:hsl(140 45% 90%);--warn:hsl(42 90% 88%);--bad:hsl(355 70% 92%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.9 "Vazirmatn","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.layout{display:flex;min-height:100vh}
+nav.side{width:280px;flex:none;position:sticky;top:0;align-self:flex-start;height:100vh;overflow:auto;background:var(--panel);border-inline-end:1px solid var(--line);padding:16px}
+nav.side input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+nav.side ul{list-style:none;margin:12px 0 0;padding:0}
+nav.side a{display:block;min-height:44px;padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--text)}
+nav.side a:hover{background:var(--bg)}
+.themes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.themes button{min-width:44px;min-height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer}
+.themes button[aria-pressed="true"]{border-color:var(--text)}
+main{flex:1;min-width:0;max-width:880px;padding:0 20px 80px;margin-inline:auto}
+.hero{margin:0 -20px 32px;padding:56px 20px 40px;background:var(--accent);color:var(--on-accent)}
+.hero h1{margin:0 0 8px;font-size:2rem;line-height:1.4}
+.hero p{margin:0;opacity:.9}
+section{margin-top:40px}
+h2{font-size:1.5rem;border-bottom:2px solid var(--line);padding-bottom:6px}
+h3{font-size:1.15rem;margin-top:28px}
+.box{padding:12px 16px;border-radius:10px;margin:16px 0;border-inline-start:5px solid var(--accent)}
+.note{background:var(--note)}.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.box b:first-child{display:block}
+pre{position:relative;direction:ltr;text-align:left;background:var(--code);color:var(--on-code);padding:16px;border-radius:10px;overflow-x:auto;line-height:1.6;font:14px/1.6 "DejaVu Sans Mono",Consolas,monospace;margin:12px 0}
+pre button{position:absolute;top:8px;right:8px;min-width:44px;min-height:44px;border:0;border-radius:8px;background:var(--accent);color:var(--on-accent);cursor:pointer;font:13px sans-serif}
+code{direction:ltr;unicode-bidi:embed;font-family:"DejaVu Sans Mono",Consolas,monospace;font-size:.9em}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:var(--panel)}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:4px 52px 4px 0;margin:14px 0}
+ol.steps>li::before{content:counter(s);position:absolute;right:0;top:4px;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700}
+.menu-btn{display:none}
+@media(max-width:860px){
+ nav.side{position:fixed;inset:0 0 0 auto;z-index:10;transform:translateX(100%);transition:transform .2s;width:min(85vw,320px)}
+ nav.side.open{transform:none}
+ .menu-btn{display:block;position:fixed;top:10px;right:10px;z-index:11;min-width:44px;min-height:44px;border:0;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:20px;cursor:pointer}
+ .hero{padding-top:72px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menuBtn" aria-label="فهرست">☰</button>
+<div class="layout">
+<nav class="side" id="side" aria-label="فهرست">
+ <input id="q" type="search" placeholder="جستجو در فهرست…" aria-label="جستجو">
+ <ul id="toc">
+  <li><a href="#new">🆕 چه چیزی جدید است</a></li>
+  <li><a href="#quick">شروع سریع</a></li>
+  <li><a href="#prereq">پیش‌نیازها</a></li>
+  <li><a href="#repo">ساخت ریپو و push</a></li>
+  <li><a href="#actions">ساخت با GitHub Actions</a></li>
+  <li><a href="#install">نصب روی گوشی</a></li>
+  <li><a href="#abi">کدام APK را بردارم؟</a></li>
+  <li><a href="#settings">تنظیمات برنامه</a></li>
+  <li><a href="#trouble">عیب‌یابی</a></li>
+  <li><a href="#cmds">توضیح دستورات</a></li>
+ </ul>
+ <div class="themes" role="group" aria-label="تم راهنما">
+  <button data-t="sabz" aria-label="سبز" style="background:hsl(145 60% 24%)"></button>
+  <button data-t="sor" aria-label="سرخ" style="background:hsl(355 70% 38%)"></button>
+  <button data-t="zerd" aria-label="زرد" style="background:hsl(36 90% 40%)"></button>
+  <button data-t="tar" aria-label="تیره" style="background:hsl(210 10% 19%)"></button>
+  <button data-t="shin" aria-label="آبی" style="background:hsl(200 80% 30%)"></button>
+ </div>
+</nav>
+<main>
+<header class="hero">
+ <h1>Kurdish-Calendar</h1>
+ <p>ڕۆژژمێری کوردی — راهنمای نصب، ساخت و عیب‌یابی · نسخه 0.1.0</p>
+</header>
+
+<section id="new">
+<h2>🆕 چه چیزی در این نسخه جدید است (0.1.0)</h2>
+<ul>
+ <li>پایه پروژه: Kotlin + Jetpack Compose، minSdk 26 (اندروید ۸.۰ به بالا).</li>
+ <li>GitHub Actions: اجرای تست‌های واحد و ساخت APK برای هر ABI و یک APK universal.</li>
+ <li>توکن‌های رنگ مرکزی با HSL و یک تبدیل‌گر تست‌شده.</li>
+ <li>رشته‌ها در فایل‌های ترجمه: سۆرانی (پیش‌فرض) و کورمانجی.</li>
+ <li>صفحه فعلی فقط یک صفحه آزمایشی است؛ تقویم از مرحله ۳ و ۴ می‌آید.</li>
+</ul>
+<div class="box warn"><b>کارهایی که باید شما انجام دهید</b>
+ ۱) ریپوی عمومی بسازید و پروژه را push کنید. ۲) اولین build را در Actions ببینید و نتیجه (موفق یا لاگ خطا) را برای من بفرستید. ۳) APK را روی گوشی نصب و باز کنید.</div>
+</section>
+
+<section id="quick">
+<h2>شروع سریع</h2>
+<ol class="steps">
+ <li>ZIP را باز کنید و وارد پوشه شوید.</li>
+ <li>روی GitHub یک ریپوی عمومی خالی بسازید (بدون README).</li>
+ <li>با دستورهای بخش «ساخت ریپو» push کنید.</li>
+ <li>در تب Actions منتظر سبز شدن build بمانید و Artifact را دانلود کنید.</li>
+ <li>APK را روی گوشی نصب کنید.</li>
+</ol>
+</section>
+
+<section id="prereq">
+<h2>پیش‌نیازها</h2>
+<p>فقط Git و اینترنت. نیازی به Android Studio، JDK یا SDK روی لپ‌تاپ نیست؛ همه در GitHub Actions نصب می‌شوند.</p>
+<pre><code>sudo apt update
+sudo apt install -y git unzip
+git --version</code></pre>
+<p>اگر هنوز نام و ایمیل Git را تنظیم نکرده‌اید:</p>
+<pre><code>git config --global user.name "YOUR NAME"
+git config --global user.email "you@example.com"</code></pre>
+<div class="box note"><b>نکته</b>برای push باید در GitHub احراز هویت کنید (Personal Access Token یا کلید SSH). رمز حساب دیگر برای push پذیرفته نمی‌شود.</div>
+</section>
+
+<section id="repo">
+<h2>ساخت ریپو و push</h2>
+<p>ابتدا روی github.com ریپوی عمومی با نام <code>Kurdish-Calendar</code> بسازید. سپس:</p>
+<pre><code>unzip Kurdish-Calendar-v0.1.0.zip
+cd Kurdish-Calendar
+git init -b main
+git status
+git add .
+git commit -m "feat: project foundation v0.1.0"
+git remote add origin https://github.com/YOUR_USER/Kurdish-Calendar.git
+git push -u origin main</code></pre>
+<div class="box note"><b>برای نسخه‌های بعدی</b>ZIP جدید را داخل همان پوشه باز کنید (جایگزین فایل‌ها)، بعد: <code>git status</code>، <code>git add .</code>، <code>git commit -m "..."</code>، <code>git push</code>. دستور <code>git init</code> و <code>remote add</code> فقط بار اول لازم‌اند.</div>
+<div class="box warn"><b>هشدار</b>اگر <code>.github/workflows/</code> را با Personal Access Token بفرستید، توکن باید دسترسی <code>workflow</code> داشته باشد؛ وگرنه push رد می‌شود.</div>
+</section>
+
+<section id="actions">
+<h2>ساخت با GitHub Actions</h2>
+<ol class="steps">
+ <li>در ریپو تب <b>Actions</b> را باز کنید. workflow با نام <b>Build</b> بعد از push خودکار شروع می‌شود (اولین بار ۵ تا ۱۰ دقیقه).</li>
+ <li>اگر خودکار شروع نشد: Build ← <b>Run workflow</b>.</li>
+ <li>پس از سبز شدن، پایین صفحه‌ی run در بخش <b>Artifacts</b> فایل‌های <code>apk-universal</code>، <code>apk-arm64-v8a</code> و … را می‌بینید.</li>
+ <li>Artifact را دانلود کنید (ZIP است؛ داخلش APK است).</li>
+</ol>
+<div class="box note"><b>نکته</b>Artifactها پس از مدتی (پیش‌فرض ۹۰ روز) پاک می‌شوند. ریپوی عمومی برای Actions رایگان است.</div>
+<div class="box warn"><b>هشدار</b>در این نسخه APK با کلید debug ساخته می‌شود (برای تست). امضای نهایی با GitHub Secrets در مرحله ۱۰ می‌آید.</div>
+</section>
+
+<section id="install">
+<h2>نصب روی گوشی</h2>
+<ol class="steps">
+ <li>ZIP دانلودشده را باز کنید و APK را به گوشی منتقل کنید (کابل، Telegram به خودتان، …).</li>
+ <li>در گوشی APK را لمس کنید. اگر پیام «نصب از منبع ناشناس» آمد، اجازه‌ی نصب برای همان برنامه‌ی فایل‌منیجر را فعال کنید.</li>
+ <li>اگر Play Protect هشدار داد، «Install anyway» را انتخاب کنید (چون APK از Google Play نیست).</li>
+ <li>برنامه را باز کنید. باید عنوان «ڕۆژژمێری کوردی» و یک جمله ببینید.</li>
+</ol>
+<div class="box ok"><b>تست زبان</b>زبان گوشی را روی کوردی سۆرانی بگذارید تا متن RTL ببینید. تعویض زبان داخل خود برنامه در مرحله ۲ می‌آید.</div>
+</section>
+
+<section id="abi">
+<h2>کدام APK را بردارم؟</h2>
+<div class="table-wrap"><table>
+<tr><th>فایل</th><th>برای چه گوشی‌ای</th></tr>
+<tr><td>universal</td><td>همیشه کار می‌کند؛ ساده‌ترین انتخاب.</td></tr>
+<tr><td>arm64-v8a</td><td>اکثر گوشی‌های ۲۰۱۷ به بعد.</td></tr>
+<tr><td>armeabi-v7a</td><td>گوشی‌های ۳۲ بیتی قدیمی.</td></tr>
+<tr><td>x86_64</td><td>شبیه‌ساز و چند دستگاه نادر.</td></tr>
+</table></div>
+<p>چون برنامه کد native ندارد، اندازه‌ها تقریباً یکی است و universal کافی است.</p>
+</section>
+
+<section id="settings">
+<h2>تنظیمات برنامه</h2>
+<p>در این نسخه تنظیمات وجود ندارد. در مرحله ۲ این‌ها اضافه می‌شوند: انتخاب یکی از ۵ تم، تعویض زبان سۆرانی/کورمانجی با تغییر خودکار جهت RTL/LTR. این بخش آن‌موقع کامل می‌شود.</p>
+</section>
+
+<section id="trouble">
+<h2>عیب‌یابی</h2>
+<div class="table-wrap"><table>
+<tr><th>مشکل</th><th>علت محتمل</th><th>راه‌حل</th></tr>
+<tr><td><code>git push</code> خطای authentication می‌دهد</td><td>رمز حساب پذیرفته نمی‌شود</td><td>Personal Access Token (با scope‌های repo و workflow) یا SSH.</td></tr>
+<tr><td>push رد می‌شود با پیام workflow scope</td><td>توکن دسترسی workflow ندارد</td><td>توکن جدید با <code>workflow</code> بسازید.</td></tr>
+<tr><td>Actions اجرا نشد</td><td>Actions برای ریپو غیرفعال است</td><td>Settings ← Actions ← Allow all actions. یا Run workflow دستی.</td></tr>
+<tr><td>خطا در مرحله Unit tests</td><td>باگ کد یا تست</td><td>لاگ مرحله را کپی و برای من بفرستید.</td></tr>
+<tr><td>خطای Could not resolve …</td><td>مشکل موقت شبکه یا نسخه وابستگی</td><td>Re-run jobs؛ اگر تکرار شد لاگ را بفرستید.</td></tr>
+<tr><td>Artifact پیدا نمی‌شود</td><td>build قرمز شده</td><td>اول خطای build را برطرف کنید.</td></tr>
+<tr><td>APK نصب نمی‌شود: App not installed</td><td>نسخه‌ی با امضای دیگر روی گوشی هست</td><td>نسخه‌ی قبلی را حذف و دوباره نصب کنید.</td></tr>
+<tr><td>گوشی «parse error» می‌دهد</td><td>اندروید کمتر از ۸.۰ یا فایل ناقص</td><td>نسخه‌ی اندروید را بررسی و دوباره دانلود کنید.</td></tr>
+<tr><td>متن کوردی چپ‌به‌راست است</td><td>زبان گوشی روی سۆرانی نیست</td><td>تا مرحله ۲ زبان گوشی را عوض کنید.</td></tr>
+</table></div>
+</section>
+
+<section id="cmds">
+<h2>توضیح دستورات</h2>
+<div class="table-wrap"><table>
+<tr><th>دستور</th><th>کار</th></tr>
+<tr><td><code>unzip فایل.zip</code></td><td>ZIP را باز می‌کند.</td></tr>
+<tr><td><code>git init -b main</code></td><td>پوشه را ریپوی Git با شاخه‌ی main می‌کند.</td></tr>
+<tr><td><code>git status</code></td><td>فایل‌های تغییرکرده را نشان می‌دهد.</td></tr>
+<tr><td><code>git add .</code></td><td>همه‌ی تغییرات را برای commit آماده می‌کند.</td></tr>
+<tr><td><code>git commit -m "…"</code></td><td>یک نسخه با پیام ثبت می‌کند.</td></tr>
+<tr><td><code>git remote add origin URL</code></td><td>آدرس ریپوی GitHub را به نام origin ثبت می‌کند.</td></tr>
+<tr><td><code>git push -u origin main</code></td><td>کد را به GitHub می‌فرستد و push بعدی را ساده می‌کند.</td></tr>
+</table></div>
+</section>
+</main>
+</div>
+<script>
+// Copy buttons on code blocks.
+document.querySelectorAll('pre').forEach(function(pre){
+  var b=document.createElement('button');b.type='button';b.textContent='کپی';b.setAttribute('aria-label','کپی کد');
+  b.addEventListener('click',function(){
+    var t=pre.querySelector('code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='✓'},function(){
+      var r=document.createRange();r.selectNodeContents(pre.querySelector('code'));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='انتخاب شد';
+    });
+    setTimeout(function(){b.textContent='کپی'},1500);
+  });
+  pre.appendChild(b);
+});
+// Sidebar search filters the table of contents.
+document.getElementById('q').addEventListener('input',function(e){
+  var v=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('#toc li').forEach(function(li){
+    li.style.display=li.textContent.toLowerCase().indexOf(v)>-1?'':'none';
+  });
+});
+// Theme switcher with safe storage access.
+var buttons=document.querySelectorAll('.themes button');
+function setTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  buttons.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===t)});
+  try{localStorage.setItem('kc-theme',t)}catch(e){}
+}
+buttons.forEach(function(b){b.addEventListener('click',function(){setTheme(b.dataset.t)})});
+var saved='sabz';try{saved=localStorage.getItem('kc-theme')||'sabz'}catch(e){}
+setTheme(saved);
+// Mobile menu.
+var side=document.getElementById('side');
+document.getElementById('menuBtn').addEventListener('click',function(){side.classList.toggle('open')});
+side.addEventListener('click',function(e){if(e.target.tagName==='A')side.classList.remove('open')});
+</script>
+</body>
+</html>
