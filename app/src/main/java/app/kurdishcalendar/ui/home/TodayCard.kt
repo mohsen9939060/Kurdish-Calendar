@@ -26,9 +26,9 @@ import app.kurdishcalendar.core.date.MoonPhaseKind
 import app.kurdishcalendar.core.format.formatNumber
 import app.kurdishcalendar.core.settings.AppLanguage
 
-/** Card with today's date in the Kurdish, Gregorian and Hijri calendars plus the moon phase. */
+/** Card with the date of one day ([isToday] adds the "today" label) in the Kurdish, Gregorian and Hijri calendars plus the moon phase. */
 @Composable
-fun TodayCard(info: DayInfo, language: AppLanguage, modifier: Modifier = Modifier) {
+fun TodayCard(info: DayInfo, language: AppLanguage, isToday: Boolean, modifier: Modifier = Modifier) {
     val weekdays = stringArrayResource(R.array.weekdays)
     val kurdishMonths = stringArrayResource(R.array.months_kurdish)
     val gregorianMonths = stringArrayResource(R.array.months_gregorian)
@@ -54,11 +54,13 @@ fun TodayCard(info: DayInfo, language: AppLanguage, modifier: Modifier = Modifie
         shape = RoundedCornerShape(24.dp),
     ) {
         Column(Modifier.padding(20.dp)) {
-            Text(
-                text = stringResource(R.string.today_title),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            if (isToday) {
+                Text(
+                    text = stringResource(R.string.today_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
             Text(text = weekdayText, style = MaterialTheme.typography.titleLarge)
             Text(
                 text = kurdishText,

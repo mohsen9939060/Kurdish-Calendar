@@ -26,6 +26,8 @@ class PaletteContrastTest {
             check(theme, "onSurface/surface", p.onSurface.toArgb(), p.surface.toArgb(), 4.5)
             check(theme, "onSurface/surfaceVariant", p.onSurface.toArgb(), p.surfaceVariant.toArgb(), 4.5)
             check(theme, "primary/surfaceVariant", p.primary.toArgb(), p.surfaceVariant.toArgb(), 4.5)
+            check(theme, "secondary/background", p.secondary.toArgb(), p.background.toArgb(), 4.5)
+            check(theme, "onSurfaceVariant/background", p.onSurfaceVariant.toArgb(), p.background.toArgb(), 4.5)
             check(theme, "onSurfaceVariant/surface", p.onSurfaceVariant.toArgb(), p.surface.toArgb(), 4.5)
             check(theme, "onError/error", p.onError.toArgb(), p.error.toArgb(), 4.5)
             // Non-text elements: WCAG 3:1.

@@ -94,4 +94,16 @@
     <string name="hijri_adjust_value">%1$s ڕۆژ</string>
     <string name="hijri_adjust_increase">ڕۆژێک زیاد بکە</string>
     <string name="hijri_adjust_decrease">ڕۆژێک کەم بکە</string>
+    <string name="month_previous">مانگی پێشوو</string>
+    <string name="month_next">مانگی داهاتوو</string>
+    <!-- Short weekday names, Monday first (same order as weekdays). -->
+    <string-array name="weekdays_short">
+        <item>د</item>
+        <item>س</item>
+        <item>چ</item>
+        <item>پ</item>
+        <item>هە</item>
+        <item>ش</item>
+        <item>ی</item>
+    </string-array>
 </resources>

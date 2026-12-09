@@ -94,4 +94,16 @@
     <string name="hijri_adjust_value">%1$s roj</string>
     <string name="hijri_adjust_increase">Yek roj zêde bike</string>
     <string name="hijri_adjust_decrease">Yek roj kêm bike</string>
+    <string name="month_previous">Meha berê</string>
+    <string name="month_next">Meha din</string>
+    <!-- Short weekday names, Monday first (same order as weekdays). -->
+    <string-array name="weekdays_short">
+        <item>Du</item>
+        <item>Sê</item>
+        <item>Çar</item>
+        <item>Pên</item>
+        <item>În</item>
+        <item>Şe</item>
+        <item>Yek</item>
+    </string-array>
 </resources>

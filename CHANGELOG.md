@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 - Month view
+- Home screen shows a Kurdish month grid (Saturday-first, Friday highlighted) with Kurdish and Gregorian day numbers.
+- Previous/next month, "today" button, today (filled) and selected day (outlined) markers.
+- Tapping a day shows its details card; selection and shown month survive rotation.
+- Accessibility: 52dp cells, full spoken description per day, selected state, live region for month title.
+- Tested month layout logic (contiguity and length of every month 1900-2100).
+
 ## 0.3.1 - Hijri adjustment
 - Settings: shift the computed Hijri date by -2..+2 days (default 0), stored on the device.
 - Decision recorded: the calendar keeps Jalali rules (year may start 20 March in 2024/2028); Newroz on 21 March will be stored as a fixed historical occasion in the event data (step 5).

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
@@ -16,12 +17,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,17 +35,30 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.kurdishcalendar.R
 import app.kurdishcalendar.core.date.DayInfo
+import app.kurdishcalendar.core.date.KurdishMonth
+import app.kurdishcalendar.core.date.MonthGrid
 import app.kurdishcalendar.core.settings.AppLanguage
+import app.kurdishcalendar.ui.calendar.MonthView
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 
-/** Home screen: title, settings button and today's card. */
+/** Home screen: month grid, selected-day card and navigation. */
 @Composable
 fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Unit) {
     val today = rememberToday()
-    val info = remember(today, hijriOffset) { DayInfo.of(today, hijriOffset) }
+    val currentMonth = KurdishMonth.containing(today)
+
+    // Saved across rotation and process death (plain Long/Int values).
+    var selectedEpoch by rememberSaveable { mutableStateOf(today.toEpochDay()) }
+    var shownIndex by rememberSaveable { mutableStateOf(currentMonth.index) }
+
+    val selected = LocalDate.ofEpochDay(selectedEpoch)
+    val shown = KurdishMonth.fromIndex(shownIndex.coerceIn(KurdishMonth.MIN.index, KurdishMonth.MAX.index))
+    val grid = remember(shown) { MonthGrid.create(shown) }
+    val info = remember(selected, hijriOffset) { DayInfo.of(selected, hijriOffset) }
+    val showTodayButton = selected != today || shown != currentMonth
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(
@@ -61,9 +77,36 @@ fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Un
             }
         }
         Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 8.dp),
         ) {
-            TodayCard(info = info, language = language)
+            MonthView(
+                grid = grid,
+                today = today,
+                selected = selected,
+                language = language,
+                canGoPrevious = shown.index > KurdishMonth.MIN.index,
+                canGoNext = shown.index < KurdishMonth.MAX.index,
+                onPrevious = { shownIndex = shown.index - 1 },
+                onNext = { shownIndex = shown.index + 1 },
+                onSelect = { selectedEpoch = it.toEpochDay() },
+            )
+            if (showTodayButton) {
+                TextButton(
+                    onClick = {
+                        selectedEpoch = today.toEpochDay()
+                        shownIndex = currentMonth.index
+                    },
+                    modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.today_title))
+                }
+            }
+            TodayCard(
+                info = info,
+                language = language,
+                isToday = selected == today,
+                modifier = Modifier.padding(vertical = 8.dp),
+            )
         }
     }
 }
