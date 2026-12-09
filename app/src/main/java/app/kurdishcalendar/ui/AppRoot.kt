@@ -63,7 +63,10 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                     }
                 } else {
                     when (screen) {
-                        Screen.HOME -> HomeScreen(onOpenSettings = { screen = Screen.SETTINGS })
+                        Screen.HOME -> HomeScreen(
+                            language = current.language,
+                            onOpenSettings = { screen = Screen.SETTINGS },
+                        )
                         Screen.SETTINGS -> SettingsScreen(
                             settings = current,
                             saveFailed = saveFailed,

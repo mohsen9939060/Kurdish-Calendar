@@ -3,7 +3,6 @@
 <resources>
     <string name="app_name">Salnameya Kurdî</string>
     <string name="home_title">Salnameya Kurdî</string>
-    <string name="home_subtitle">Salname di gavên pêş de tê.</string>
     <string name="settings_title">Mîheng</string>
     <string name="back">Vegere</string>
     <string name="loading">Tê barkirin…</string>
@@ -18,4 +17,76 @@
     <string name="theme_zagros">Zagros</string>
     <string name="state_selected">Hilbijartî</string>
     <string name="save_failed">Tomar kirin neserkeftî bû. Dîsa biceribîne.</string>
+
+    <string name="today_title">Îro</string>
+    <string name="gregorian_label">Dîroka zayînî</string>
+    <string name="hijri_label">Dîroka hicrî ya heyvî</string>
+    <string name="moon_label">Qonaxa heyvê</string>
+    <string name="moon_illumination">Ronahî: %1$s</string>
+    <string name="percent_format">%1$s%%</string>
+    <string name="calculated_note">Dîroka hicrî û qonaxa heyvê bi hesabê tên dayîn û dibe ku 1 heya 2 rojan ji dîtina rastî cuda bin.</string>
+
+    <!-- Order follows java.time.DayOfWeek: Monday first. -->
+    <string-array name="weekdays">
+        <item>Duşem</item>
+        <item>Sêşem</item>
+        <item>Çarşem</item>
+        <item>Pêncşem</item>
+        <item>În</item>
+        <item>Şemî</item>
+        <item>Yekşem</item>
+    </string-array>
+    <string-array name="months_kurdish">
+        <item>Xakelêwe</item>
+        <item>Gulan</item>
+        <item>Cozerdan</item>
+        <item>Pûşper</item>
+        <item>Gelawêj</item>
+        <item>Xermanan</item>
+        <item>Rezber</item>
+        <item>Gelarêzan</item>
+        <item>Sermawez</item>
+        <item>Befranbar</item>
+        <item>Rêbendan</item>
+        <item>Reşeme</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>Kanûna Paşîn</item>
+        <item>Sibat</item>
+        <item>Adar</item>
+        <item>Nîsan</item>
+        <item>Gulan</item>
+        <item>Hezîran</item>
+        <item>Tîrmeh</item>
+        <item>Tebax</item>
+        <item>Îlon</item>
+        <item>Çiriya Pêşîn</item>
+        <item>Çiriya Paşîn</item>
+        <item>Kanûna Pêşîn</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>Muherem</item>
+        <item>Sefer</item>
+        <item>Rebîulewel</item>
+        <item>Rebîulaxir</item>
+        <item>Cemadiyulewel</item>
+        <item>Cemadiyulaxir</item>
+        <item>Receb</item>
+        <item>Şaban</item>
+        <item>Remezan</item>
+        <item>Şewal</item>
+        <item>Zilqede</item>
+        <item>Zilhece</item>
+    </string-array>
+    <!-- Order follows MoonPhaseKind. -->
+    <string-array name="moon_phases">
+        <item>Heyva nû</item>
+        <item>Hilala mezinbûyî</item>
+        <item>Çaremîna yekem</item>
+        <item>Heyva mezinbûyî</item>
+        <item>Heyva tijî</item>
+        <item>Heyva kêmbûyî</item>
+        <item>Çaremîna dawî</item>
+        <item>Hilala kêmbûyî</item>
+    </string-array>
 </resources>

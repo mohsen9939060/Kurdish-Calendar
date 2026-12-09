@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - Date engine
+- Kurdish solar calendar (Jalali rules, year = Gregorian + 700), tabular Hijri date and mean moon phase.
+- "Today" card on the home screen (weekday, Kurdish, Gregorian, Hijri, moon phase with drawing).
+- Month, weekday and moon names for Sorani and Kurmanji; Arabic-Indic digits for Sorani.
+- Auto refresh at midnight and when the app returns to the foreground.
+- Unit tests for conversions, 200-year round trip and continuity, moon phases, digits.
+
 ## 0.2.0 - Themes, language, settings
 - Five themes (3 light, 2 dark) from central HSL tokens, WCAG contrast verified by unit tests.
 - In-app language switch (Sorani RTL / Kurmanji LTR), independent of system language.

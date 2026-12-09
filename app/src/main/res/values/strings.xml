@@ -3,7 +3,6 @@
 <resources>
     <string name="app_name">ڕۆژژمێری کوردی</string>
     <string name="home_title">ڕۆژژمێری کوردی</string>
-    <string name="home_subtitle">ڕۆژژمێرەکە لە هەنگاوە داهاتووەکاندا دێت.</string>
     <string name="settings_title">ڕێکخستنەکان</string>
     <string name="back">گەڕانەوە</string>
     <string name="loading">چاوەڕێ بکە…</string>
@@ -18,4 +17,76 @@
     <string name="theme_zagros">زاگرۆس</string>
     <string name="state_selected">هەڵبژێردراو</string>
     <string name="save_failed">هەڵگرتن سەرکەوتوو نەبوو. دووبارە هەوڵ بدەرەوە.</string>
+
+    <string name="today_title">ئەمڕۆ</string>
+    <string name="gregorian_label">ڕێکەوتی زایینی</string>
+    <string name="hijri_label">ڕێکەوتی کۆچیی مانگی</string>
+    <string name="moon_label">قۆناغی مانگ</string>
+    <string name="moon_illumination">ڕووناکی: %1$s</string>
+    <string name="percent_format">%1$s٪</string>
+    <string name="calculated_note">ڕێکەوتی کۆچی و قۆناغی مانگ بە ژماردن دیاری دەکرێن و لەوانەیە ١ بۆ ٢ ڕۆژ لەگەڵ ڕۆژی بینراو جیاواز بن.</string>
+
+    <!-- Order follows java.time.DayOfWeek: Monday first. -->
+    <string-array name="weekdays">
+        <item>دووشەممە</item>
+        <item>سێشەممە</item>
+        <item>چوارشەممە</item>
+        <item>پێنجشەممە</item>
+        <item>هەینی</item>
+        <item>شەممە</item>
+        <item>یەکشەممە</item>
+    </string-array>
+    <string-array name="months_kurdish">
+        <item>خاکەلێوە</item>
+        <item>گوڵان</item>
+        <item>جۆزەردان</item>
+        <item>پووشپەڕ</item>
+        <item>گەلاوێژ</item>
+        <item>خەرمانان</item>
+        <item>ڕەزبەر</item>
+        <item>گەڵاڕێزان</item>
+        <item>سەرماوەز</item>
+        <item>بەفرانبار</item>
+        <item>ڕێبەندان</item>
+        <item>ڕەشەمە</item>
+    </string-array>
+    <string-array name="months_gregorian">
+        <item>کانوونی دووەم</item>
+        <item>شوبات</item>
+        <item>ئازار</item>
+        <item>نیسان</item>
+        <item>ئایار</item>
+        <item>حوزەیران</item>
+        <item>تەممووز</item>
+        <item>ئاب</item>
+        <item>ئەیلوول</item>
+        <item>تشرینی یەکەم</item>
+        <item>تشرینی دووەم</item>
+        <item>کانوونی یەکەم</item>
+    </string-array>
+    <string-array name="months_hijri">
+        <item>موحەڕەم</item>
+        <item>سەفەر</item>
+        <item>ڕەبیعولئەوەڵ</item>
+        <item>ڕەبیعولئاخر</item>
+        <item>جومادیولئەوەڵ</item>
+        <item>جومادیولئاخر</item>
+        <item>ڕەجەب</item>
+        <item>شەعبان</item>
+        <item>ڕەمەزان</item>
+        <item>شەووال</item>
+        <item>زولقەعدە</item>
+        <item>زولحەججە</item>
+    </string-array>
+    <!-- Order follows MoonPhaseKind. -->
+    <string-array name="moon_phases">
+        <item>مانگی نوێ</item>
+        <item>هیلالی گەشەکردوو</item>
+        <item>چارەکی یەکەم</item>
+        <item>مانگی گەشەکردوو</item>
+        <item>مانگی تەواو</item>
+        <item>مانگی کەمبووەوە</item>
+        <item>چارەکی کۆتایی</item>
+        <item>هیلالی کەمبووەوە</item>
+    </string-array>
 </resources>
