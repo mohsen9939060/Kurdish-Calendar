@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -40,6 +43,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.kurdishcalendar.R
+import app.kurdishcalendar.core.format.formatNumber
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
@@ -68,6 +72,7 @@ fun SettingsScreen(
     saveFailed: Boolean,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (AppTheme) -> Unit,
+    onSelectHijriOffset: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -112,6 +117,11 @@ fun SettingsScreen(
                     leading = { ThemeSwatch(paletteFor(theme)) },
                 )
             }
+            HijriOffsetSection(
+                offset = settings.hijriOffset,
+                language = settings.language,
+                onChange = onSelectHijriOffset,
+            )
             Spacer(Modifier.size(24.dp))
         }
     }
@@ -171,5 +181,49 @@ private fun ThemeSwatch(palette: ThemePalette) {
         contentAlignment = Alignment.Center,
     ) {
         Box(Modifier.size(14.dp).clip(CircleShape).background(palette.primary))
+    }
+}
+
+/** Stepper that shifts the computed Hijri date by -2..+2 days to match local moon sighting. */
+@Composable
+private fun HijriOffsetSection(offset: Int, language: AppLanguage, onChange: (Int) -> Unit) {
+    val decreaseText = stringResource(R.string.hijri_adjust_decrease)
+    val increaseText = stringResource(R.string.hijri_adjust_increase)
+    val sign = when {
+        offset > 0 -> "+"
+        offset < 0 -> "\u2212"
+        else -> ""
+    }
+    val number = sign + formatNumber(kotlin.math.abs(offset), language)
+    val valueText = stringResource(R.string.hijri_adjust_value, number)
+
+    SectionTitle(R.string.hijri_adjust_title)
+    Text(
+        text = stringResource(R.string.hijri_adjust_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    Row(
+        Modifier.fillMaxWidth().padding(top = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center,
+    ) {
+        OutlinedButton(
+            onClick = { onChange(offset - 1) },
+            enabled = offset > AppSettings.MIN_HIJRI_OFFSET,
+            modifier = Modifier.size(width = 56.dp, height = 48.dp).semantics { contentDescription = decreaseText },
+            contentPadding = PaddingValues(0.dp),
+        ) { Text("\u2212") }
+        Text(
+            text = valueText,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(horizontal = 24.dp).semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        OutlinedButton(
+            onClick = { onChange(offset + 1) },
+            enabled = offset < AppSettings.MAX_HIJRI_OFFSET,
+            modifier = Modifier.size(width = 56.dp, height = 48.dp).semantics { contentDescription = increaseText },
+            contentPadding = PaddingValues(0.dp),
+        ) { Text("+") }
     }
 }

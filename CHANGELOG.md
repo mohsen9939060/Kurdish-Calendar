@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 - Hijri adjustment
+- Settings: shift the computed Hijri date by -2..+2 days (default 0), stored on the device.
+- Decision recorded: the calendar keeps Jalali rules (year may start 20 March in 2024/2028); Newroz on 21 March will be stored as a fixed historical occasion in the event data (step 5).
+
 ## 0.3.0 - Date engine
 - Kurdish solar calendar (Jalali rules, year = Gregorian + 700), tabular Hijri date and mean moon phase.
 - "Today" card on the home screen (weekday, Kurdish, Gregorian, Hijri, moon phase with drawing).

@@ -40,9 +40,9 @@ import kotlinx.coroutines.delay
 
 /** Home screen: title, settings button and today's card. */
 @Composable
-fun HomeScreen(language: AppLanguage, onOpenSettings: () -> Unit) {
+fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Unit) {
     val today = rememberToday()
-    val info = remember(today) { DayInfo.of(today) }
+    val info = remember(today, hijriOffset) { DayInfo.of(today, hijriOffset) }
 
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         Row(

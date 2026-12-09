@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.kurdishcalendar.core.settings.AppLanguage
@@ -24,6 +25,7 @@ class SettingsRepository(context: Context) {
     private object Keys {
         val language = stringPreferencesKey("language")
         val theme = stringPreferencesKey("theme")
+        val hijriOffset = intPreferencesKey("hijri_offset")
     }
 
     /** Emits settings on every change. Unreadable storage yields defaults instead of crashing. */
@@ -35,12 +37,18 @@ class SettingsRepository(context: Context) {
             AppSettings(
                 language = AppLanguage.fromTag(prefs[Keys.language]),
                 theme = AppTheme.fromId(prefs[Keys.theme]),
+                hijriOffset = AppSettings.clampHijriOffset(prefs[Keys.hijriOffset] ?: 0),
             )
         }
 
     /** Persists the language. Throws [IOException] if the write fails. */
     suspend fun setLanguage(language: AppLanguage) {
         store.edit { it[Keys.language] = language.tag }
+    }
+
+    /** Persists the Hijri day offset (clamped to the allowed range). Throws [IOException] if the write fails. */
+    suspend fun setHijriOffset(offset: Int) {
+        store.edit { it[Keys.hijriOffset] = AppSettings.clampHijriOffset(offset) }
     }
 
     /** Persists the theme. Throws [IOException] if the write fails. */

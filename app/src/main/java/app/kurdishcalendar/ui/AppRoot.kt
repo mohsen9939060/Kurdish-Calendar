@@ -65,6 +65,7 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                     when (screen) {
                         Screen.HOME -> HomeScreen(
                             language = current.language,
+                            hijriOffset = current.hijriOffset,
                             onOpenSettings = { screen = Screen.SETTINGS },
                         )
                         Screen.SETTINGS -> SettingsScreen(
@@ -72,6 +73,7 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             saveFailed = saveFailed,
                             onSelectLanguage = viewModel::selectLanguage,
                             onSelectTheme = viewModel::selectTheme,
+                            onSelectHijriOffset = viewModel::selectHijriOffset,
                             onBack = { screen = Screen.HOME },
                         )
                     }

@@ -26,6 +26,14 @@ class SettingsParsingTest {
     }
 
     @Test
+    fun hijriOffsetIsClamped() {
+        assertEquals(-2, AppSettings.clampHijriOffset(-9))
+        assertEquals(2, AppSettings.clampHijriOffset(9))
+        assertEquals(1, AppSettings.clampHijriOffset(1))
+        assertEquals(0, AppSettings.Default.hijriOffset)
+    }
+
+    @Test
     fun exactlyFiveThemesWithThreeLightAndTwoDark() {
         assertEquals(5, AppTheme.entries.size)
     }

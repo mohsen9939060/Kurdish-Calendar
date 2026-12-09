@@ -89,4 +89,9 @@
         <item>Çaremîna dawî</item>
         <item>Hilala kêmbûyî</item>
     </string-array>
+    <string name="hijri_adjust_title">Sazkirina dîroka hicrî</string>
+    <string name="hijri_adjust_hint">Heke dîroka hicrî ji ya fermî cuda be, yek an du rojan zêde an kêm bike.</string>
+    <string name="hijri_adjust_value">%1$s roj</string>
+    <string name="hijri_adjust_increase">Yek roj zêde bike</string>
+    <string name="hijri_adjust_decrease">Yek roj kêm bike</string>
 </resources>

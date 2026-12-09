@@ -13,10 +13,11 @@ data class DayInfo(
     val weekday: DayOfWeek get() = gregorian.dayOfWeek
 
     companion object {
-        fun of(date: LocalDate): DayInfo = DayInfo(
+        /** [hijriOffset] shifts only the Hijri date (see [HijriCalendar]). */
+        fun of(date: LocalDate, hijriOffset: Int = 0): DayInfo = DayInfo(
             gregorian = date,
             kurdish = KurdishCalendar.fromGregorian(date),
-            hijri = HijriCalendar.fromGregorian(date),
+            hijri = HijriCalendar.fromGregorian(date, hijriOffset),
             moon = MoonCalendar.phaseOn(date),
         )
     }

@@ -34,6 +34,8 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
 
     fun selectTheme(theme: AppTheme) = save { repository.setTheme(theme) }
 
+    fun selectHijriOffset(offset: Int) = save { repository.setHijriOffset(offset) }
+
     private fun save(write: suspend () -> Unit) {
         viewModelScope.launch {
             try {

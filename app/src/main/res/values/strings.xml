@@ -89,4 +89,9 @@
         <item>چارەکی کۆتایی</item>
         <item>هیلالی کەمبووەوە</item>
     </string-array>
+    <string name="hijri_adjust_title">ڕێکخستنی ڕێکەوتی کۆچی</string>
+    <string name="hijri_adjust_hint">ئەگەر ڕێکەوتی کۆچی لەگەڵ ڕۆژی ڕەسمی جیاواز بوو، ڕۆژێک یان دوو زیاد یان کەم بکە.</string>
+    <string name="hijri_adjust_value">%1$s ڕۆژ</string>
+    <string name="hijri_adjust_increase">ڕۆژێک زیاد بکە</string>
+    <string name="hijri_adjust_decrease">ڕۆژێک کەم بکە</string>
 </resources>
