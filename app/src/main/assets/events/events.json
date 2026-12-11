@@ -142,8 +142,8 @@
    "description": {
     "ckb": "لە پەیمانی سیڤەردا (مادەکانی ٦٢ تا ٦٤) باس لە ئۆتۆنۆمیی کوردان کرابوو؛ دواتر پەیمانی لۆزان شوێنی گرتەوە."
    },
-   "source": "Wikipedia: Treaty of Sèvres",
-   "confidence": "medium"
+   "source": "https://www.asil.org/insights/volume/24/issue/20/sevres-centennial-self-determination-and-kurds",
+   "confidence": "high"
   },
   {
    "id": "treaty_of_lausanne",
@@ -158,8 +158,8 @@
    "description": {
     "ckb": "پەیمانی لۆزان واژۆ کرا و باسی ئۆتۆنۆمیی کوردانی تێدا نەبوو."
    },
-   "source": "Wikipedia: Treaty of Lausanne",
-   "confidence": "medium"
+   "source": "https://www.asil.org/insights/volume/24/issue/20/sevres-centennial-self-determination-and-kurds",
+   "confidence": "high"
   },
   {
    "id": "march_manifesto_1970",
@@ -188,10 +188,10 @@
     "ckb": "دامەزراندنی پارتی دیموکراتی کوردستان"
    },
    "description": {
-    "ckb": "پارتی دیموکراتی کوردستان لە ساڵی ١٩٤٦ لە بەغدا دامەزرا و مستەفا بارزانی وەک سەرۆکی هەڵبژێردرا."
+    "ckb": "پارتی دیموکراتی کوردستان (عێراق) لە ١٦ی ئاب ١٩٤٦ دامەزرا و یەکەم کۆنگرەی لە بەغدا ئەنجام درا؛ مستەفا بارزانی وەک دامەزرێنەر دەناسرێت."
    },
-   "source": "Wikipedia: Kurdistan Democratic Party",
-   "confidence": "medium"
+   "source": "https://en.wikipedia.org/wiki/Kurdistan_Democratic_Party",
+   "confidence": "high"
   },
   {
    "id": "puk_founded",
@@ -204,10 +204,10 @@
     "ckb": "دامەزراندنی یەکێتیی نیشتمانیی کوردستان"
    },
    "description": {
-    "ckb": "یەکێتیی نیشتمانیی کوردستان لە ساڵی ١٩٧٥ دامەزرا."
+    "ckb": "ڕۆژی ١ی حوزەیرانی ١٩٧٥ وەک ساڵیادی دامەزراندنی یەکێتیی نیشتمانیی کوردستان دیاری کراوە."
    },
-   "source": "Wikipedia: Patriotic Union of Kurdistan",
-   "confidence": "medium"
+   "source": "https://en.wikipedia.org/wiki/Patriotic_Union_of_Kurdistan",
+   "confidence": "high"
   },
   {
    "id": "sardasht_chemical_attack",
@@ -254,8 +254,8 @@
    "description": {
     "ckb": "سەڵاحەدینی ئەییووبی لە شەڕی حیتتین سوپای خاچپەرستانی تێکشکاند."
    },
-   "source": "Wikipedia: Battle of Hattin",
-   "confidence": "medium"
+   "source": "https://www.britannica.com/biography/Saladin",
+   "confidence": "high"
   },
   {
    "id": "jerusalem_recaptured",
@@ -270,8 +270,8 @@
    "description": {
     "ckb": "سەڵاحەدینی ئەییووبی شاری قودسی گرتەوە."
    },
-   "source": "Wikipedia: Siege of Jerusalem (1187)",
-   "confidence": "medium"
+   "source": "https://www.britannica.com/biography/Saladin",
+   "confidence": "high"
   },
   {
    "id": "mustafa_barzani_birth",
@@ -398,8 +398,8 @@
    "description": {
     "ckb": "دامەزرێنەری دەوڵەتی ئەییووبی، لە دیمەشق کۆچی دوایی کرد."
    },
-   "source": "Wikipedia: Saladin",
-   "confidence": "medium"
+   "source": "https://www.britannica.com/biography/Saladin",
+   "confidence": "high"
   },
   {
    "id": "yilmaz_guney_death",
@@ -494,8 +494,8 @@
    "description": {
     "ckb": "دکتۆر عەبدولڕەحمان قاسملوو، سکرتێری پارتی دیموکراتی کوردستانی ئێران، لە ڤییەنا تیرۆر کرا."
    },
-   "source": "Wikipedia: Abdul Rahman Ghassemlou",
-   "confidence": "medium"
+   "source": "https://en.wikipedia.org/wiki/Abdul_Rahman_Ghassemlou",
+   "confidence": "high"
   },
   {
    "id": "sharafkandi_assassination",
@@ -510,8 +510,8 @@
    "description": {
     "ckb": "سکرتێری پارتی دیموکراتی کوردستانی ئێران لە بەرلین تیرۆر کرا."
    },
-   "source": "Wikipedia: Sadegh Sharafkandi",
-   "confidence": "medium"
+   "source": "https://en.wikipedia.org/wiki/Mykonos_restaurant_assassinations",
+   "confidence": "high"
   },
   {
    "id": "leyla_qasim_execution",
@@ -544,6 +544,54 @@
    },
    "source": "Wikipedia: Mahsa Amini",
    "confidence": "medium"
+  },
+  {
+   "id": "ghassemlou_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 12,
+   "day": 22,
+   "year": 1930,
+   "title": {
+    "ckb": "لەدایکبوونی دکتۆر قاسملوو"
+   },
+   "description": {
+    "ckb": "دکتۆر عەبدولڕەحمان قاسملوو، سیاسەتمەدار و ڕووناکبیری کورد، لە ورمێ لەدایک بوو."
+   },
+   "source": "https://en.wikipedia.org/wiki/Abdul_Rahman_Ghassemlou",
+   "confidence": "high"
+  },
+  {
+   "id": "pdki_founded",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 8,
+   "day": 16,
+   "year": 1945,
+   "title": {
+    "ckb": "دامەزراندنی حیزبی دێموکراتی کوردستانی ئێران"
+   },
+   "description": {
+    "ckb": "قازی محەمەد لە مەهاباد حیزبی دێموکراتی کوردستانی ئێرانی دامەزراند."
+   },
+   "source": "https://en.wikipedia.org/wiki/Democratic_Party_of_Iranian_Kurdistan",
+   "confidence": "high"
+  },
+  {
+   "id": "ararat_republic_declared",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 28,
+   "year": 1927,
+   "title": {
+    "ckb": "ڕاگەیاندنی کۆماری ئارارات"
+   },
+   "description": {
+    "ckb": "لە ڕاپەڕینی ئارارات کۆماری ئارارات ڕاگەیەندرا."
+   },
+   "source": "https://en.wikipedia.org/wiki/Timeline_of_Kurdish_history",
+   "confidence": "high"
   }
  ]
 }

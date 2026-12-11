@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 - Data verification (step 6a)
+- 9 entries upgraded from medium to high after checking dates against sources (Sevres, Lausanne, Hattin, Jerusalem 1187, Saladin, Ghassemlou and Sharafkandi assassinations, KDP, PUK).
+- 3 verified entries added (Ghassemlou birth, PDKI founding 1945, Republic of Ararat 1927). Total 37 entries: 25 high, 12 medium.
+- KDP and PUK descriptions reworded to match what the sources say.
+
 ## 0.5.0 - Events data layer, week start, swipe
 - Events: JSON data file (34 entries: occasions, events, births, deaths) with source and confidence per entry; strict parser and validator that skips bad entries; offline loading with loading/error/empty states and retry.
 - Newroz stored as a fixed Gregorian occasion on 21 March.
