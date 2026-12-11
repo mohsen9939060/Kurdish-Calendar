@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.0 - Data expansion (step 6b)
+- 4 entries added and checked against Wikipedia "History of the Kurds" (Kurdistan Eyalet 1847, Siabandov 1941, Qamishli 2004, referendum 2017).
+- 8 entries added as medium confidence (Talabani, Ahmet Kaya, Sherko Bekas, Mehmed Uzun, Idris Barzani), shown in the app as not yet re-verified.
+- Total 49 entries: 29 high, 20 medium.
+
 ## 0.6.0 - Data verification (step 6a)
 - 9 entries upgraded from medium to high after checking dates against sources (Sevres, Lausanne, Hattin, Jerusalem 1187, Saladin, Ghassemlou and Sharafkandi assassinations, KDP, PUK).
 - 3 verified entries added (Ghassemlou birth, PDKI founding 1945, Republic of Ararat 1927). Total 37 entries: 25 high, 12 medium.

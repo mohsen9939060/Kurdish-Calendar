@@ -592,6 +592,198 @@
    },
    "source": "https://en.wikipedia.org/wiki/Timeline_of_Kurdish_history",
    "confidence": "high"
+  },
+  {
+   "id": "kurdistan_eyalet_established",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 12,
+   "day": 13,
+   "year": 1847,
+   "title": {
+    "ckb": "دامەزرانی ویلایەتی کوردستان"
+   },
+   "description": {
+    "ckb": "دوای ڕاپەڕینی بەدرخان بەگ، ئیدارەی کوردستان لە ناو دەوڵەتی عوسمانیدا دامەزرا و تا ١٨٦٤ مایەوە."
+   },
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Kurds",
+   "confidence": "high"
+  },
+  {
+   "id": "samand_siabandov_hero",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 1,
+   "year": 1941,
+   "title": {
+    "ckb": "سەمەند سیابەندۆڤ، قارەمانی یەکێتیی سۆڤیەت"
+   },
+   "description": {
+    "ckb": "سەمەند سیابەندۆڤی کورد لە جەنگی دووەمی جیهانیدا ناوی «قارەمانی یەکێتیی سۆڤیەت»ی پێدرا."
+   },
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Kurds",
+   "confidence": "high"
+  },
+  {
+   "id": "qamishli_unrest_2004",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 12,
+   "year": 2004,
+   "title": {
+    "ckb": "ڕووداوەکانی قامیشلۆ"
+   },
+   "description": {
+    "ckb": "لە ستادیۆمێکی قامیشلۆ پێکدادان دەستی پێکرد و بۆ چەند ڕۆژێک بە شارەکانی تری کوردنشینی سووریادا بڵاو بووەوە."
+   },
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Kurds",
+   "confidence": "high"
+  },
+  {
+   "id": "referendum_2017",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 9,
+   "day": 25,
+   "year": 2017,
+   "title": {
+    "ckb": "ڕیفراندۆمی ٢٠١٧ی هەرێمی کوردستان"
+   },
+   "description": {
+    "ckb": "ڕیفراندۆمی سەربەخۆیی لە هەرێمی کوردستان ئەنجام درا و ٪٩٢٫٧٣ی دەنگەکان بەڵێ بوون؛ دواتر ئۆپەراسیۆنی سەربازیی عێراق لە کەرکووک ئەنجام درا."
+   },
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Kurds",
+   "confidence": "high"
+  },
+  {
+   "id": "jalal_talabani_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 11,
+   "day": 12,
+   "year": 1933,
+   "title": {
+    "ckb": "لەدایکبوونی جەلال تاڵەبانی"
+   },
+   "description": {
+    "ckb": "سیاسەتمەدار، دامەزرێنەری یەکێتیی نیشتمانیی کوردستان و سەرۆککۆماری عێراق (٢٠٠٥ تا ٢٠١٤)."
+   },
+   "source": "Wikipedia: Jalal Talabani",
+   "confidence": "medium"
+  },
+  {
+   "id": "jalal_talabani_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 3,
+   "year": 2017,
+   "title": {
+    "ckb": "کۆچی دوایی جەلال تاڵەبانی"
+   },
+   "description": {
+    "ckb": "سەرۆککۆماری پێشووی عێراق و دامەزرێنەری یەکێتیی نیشتمانیی کوردستان، لە بەرلین کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Jalal Talabani",
+   "confidence": "medium"
+  },
+  {
+   "id": "ahmed_kaya_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 28,
+   "year": 1957,
+   "title": {
+    "ckb": "لەدایکبوونی ئەحمەد کایا"
+   },
+   "description": {
+    "ckb": "گۆرانیبێژ و مۆسیقاژەنی ناودار کە بە کوردی و تورکی گۆرانیی گوتووە."
+   },
+   "source": "Wikipedia: Ahmet Kaya",
+   "confidence": "medium"
+  },
+  {
+   "id": "ahmed_kaya_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 11,
+   "day": 16,
+   "year": 2000,
+   "title": {
+    "ckb": "کۆچی دوایی ئەحمەد کایا"
+   },
+   "description": {
+    "ckb": "گۆرانیبێژی ناودار، لە پاریس کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Ahmet Kaya",
+   "confidence": "medium"
+  },
+  {
+   "id": "sherko_bekas_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 5,
+   "day": 2,
+   "year": 1940,
+   "title": {
+    "ckb": "لەدایکبوونی شێرکۆ بێکەس"
+   },
+   "description": {
+    "ckb": "شاعیری ناودار و نوێخوازی کورد."
+   },
+   "source": "Wikipedia: Sherko Bekas",
+   "confidence": "medium"
+  },
+  {
+   "id": "sherko_bekas_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 8,
+   "day": 4,
+   "year": 2013,
+   "title": {
+    "ckb": "کۆچی دوایی شێرکۆ بێکەس"
+   },
+   "description": {
+    "ckb": "شاعیری ناودار و نوێخوازی کورد."
+   },
+   "source": "Wikipedia: Sherko Bekas",
+   "confidence": "medium"
+  },
+  {
+   "id": "mehmed_uzun_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 11,
+   "year": 2007,
+   "title": {
+    "ckb": "کۆچی دوایی مەحمەد ئوزون"
+   },
+   "description": {
+    "ckb": "ڕۆماننووس و نووسەری کورد کە بە کرمانجی دەینووسی."
+   },
+   "source": "Wikipedia: Mehmed Uzun",
+   "confidence": "medium"
+  },
+  {
+   "id": "idris_barzani_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 1,
+   "day": 31,
+   "year": 1987,
+   "title": {
+    "ckb": "کۆچی دوایی ئیدریس بارزانی"
+   },
+   "description": {
+    "ckb": "سەرکردەی کورد و کوڕی مستەفا بارزانی."
+   },
+   "source": "Wikipedia: Idris Barzani",
+   "confidence": "medium"
   }
  ]
 }
