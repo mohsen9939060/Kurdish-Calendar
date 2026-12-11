@@ -1,0 +1,549 @@
+{
+ "schemaVersion": 1,
+ "events": [
+  {
+   "id": "newroz",
+   "type": "occasion",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 21,
+   "year": null,
+   "title": {
+    "ckb": "نەورۆز"
+   },
+   "description": {
+    "ckb": "جەژنی نەورۆز، سەرەتای بەهار و ساڵی نوێ، کە هەر ساڵ لە ٢١ی ئازار لەلایەن کوردانەوە دەگێڕدرێت."
+   },
+   "source": "https://en.wikipedia.org/wiki/Kurdish_calendar",
+   "confidence": "high"
+  },
+  {
+   "id": "kurdish_language_day",
+   "type": "occasion",
+   "calendar": "gregorian",
+   "month": 5,
+   "day": 15,
+   "year": null,
+   "title": {
+    "ckb": "ڕۆژی زمانی کوردی"
+   },
+   "description": {
+    "ckb": "ڕۆژی یادکردنەوەی یەکەم ژمارەی گۆڤاری هاوار (١٩٣٢)؛ لە ساڵی ٢٠٠٦ەوە وەک ڕۆژی زمانی کوردی دەگێڕدرێت."
+   },
+   "source": "https://en.wikipedia.org/wiki/Kurdish_Language_Day",
+   "confidence": "high"
+  },
+  {
+   "id": "kurdish_journalism_day",
+   "type": "occasion",
+   "calendar": "gregorian",
+   "month": 4,
+   "day": 22,
+   "year": null,
+   "title": {
+    "ckb": "ڕۆژی ڕۆژنامەنووسیی کوردی"
+   },
+   "description": {
+    "ckb": "ساڵیادی یەکەم ژمارەی ڕۆژنامەی «کوردستان» (١٨٩٨)؛ پەرلەمانی کوردستان لە ٢٠٢١ ئەم ڕۆژەی وەک ڕۆژی ڕۆژنامەنووسیی کوردی دیاری کرد."
+   },
+   "source": "https://www.rudaw.net/english/kurdistan/210420213",
+   "confidence": "high"
+  },
+  {
+   "id": "anfal_remembrance",
+   "type": "occasion",
+   "calendar": "gregorian",
+   "month": 4,
+   "day": 14,
+   "year": null,
+   "title": {
+    "ckb": "یادی ئەنفال"
+   },
+   "description": {
+    "ckb": "ڕۆژی یادکردنەوەی قوربانیانی ئەنفال لە هەرێمی کوردستان؛ لە ساڵی ٢٠٠٧ەوە ئەم ڕۆژە دیاری کراوە."
+   },
+   "source": "https://us.gov.krd/?p=31504",
+   "confidence": "high"
+  },
+  {
+   "id": "hawar_first_issue",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 5,
+   "day": 15,
+   "year": 1932,
+   "title": {
+    "ckb": "یەکەم ژمارەی گۆڤاری هاوار"
+   },
+   "description": {
+    "ckb": "گۆڤاری هاوار لە دیمەشق بە سەرپەرشتیی جەلادەت عەلی بەدرخان دەستی بە بڵاوبوونەوە کرد و ڕۆڵێکی گرنگی لە پەرەپێدانی زمانی کوردیدا گێڕا."
+   },
+   "source": "https://en.wikipedia.org/wiki/Hawar_(magazine)",
+   "confidence": "high"
+  },
+  {
+   "id": "kurdistan_newspaper_first_issue",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 4,
+   "day": 22,
+   "year": 1898,
+   "title": {
+    "ckb": "یەکەم ژمارەی ڕۆژنامەی «کوردستان»"
+   },
+   "description": {
+    "ckb": "میقداد مدحەت بەدرخان لە قاهیرە یەکەم ڕۆژنامەی کوردی بە زاراوەی کرمانجی بڵاو کردەوە."
+   },
+   "source": "https://en.wikipedia.org/wiki/Kurdistan_(newspaper)",
+   "confidence": "high"
+  },
+  {
+   "id": "mahabad_republic_declared",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 1,
+   "day": 22,
+   "year": 1946,
+   "title": {
+    "ckb": "ڕاگەیاندنی کۆماری مەهاباد"
+   },
+   "description": {
+    "ckb": "قازی محەمەد لە مەهاباد کۆماری کوردستانی ڕاگەیاند؛ کۆمارەکە تا کانوونی یەکەمی هەمان ساڵ مایەوە."
+   },
+   "source": "https://en.wikipedia.org/wiki/Republic_of_Mahabad",
+   "confidence": "high"
+  },
+  {
+   "id": "halabja_chemical_attack",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 16,
+   "year": 1988,
+   "title": {
+    "ckb": "کیمیابارانی هەڵەبجە"
+   },
+   "description": {
+    "ckb": "فڕۆکەکانی ڕژێمی عێراق شاری هەڵەبجەیان بە چەکی کیمیایی بۆردومان کرد و هەزاران هاوڵاتیی مەدەنی گیانیان لەدەستدا."
+   },
+   "source": "https://www.rudaw.net/english/kurdistan/160320261",
+   "confidence": "high"
+  },
+  {
+   "id": "treaty_of_sevres",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 8,
+   "day": 10,
+   "year": 1920,
+   "title": {
+    "ckb": "پەیمانی سیڤەر"
+   },
+   "description": {
+    "ckb": "لە پەیمانی سیڤەردا (مادەکانی ٦٢ تا ٦٤) باس لە ئۆتۆنۆمیی کوردان کرابوو؛ دواتر پەیمانی لۆزان شوێنی گرتەوە."
+   },
+   "source": "Wikipedia: Treaty of Sèvres",
+   "confidence": "medium"
+  },
+  {
+   "id": "treaty_of_lausanne",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 7,
+   "day": 24,
+   "year": 1923,
+   "title": {
+    "ckb": "پەیمانی لۆزان"
+   },
+   "description": {
+    "ckb": "پەیمانی لۆزان واژۆ کرا و باسی ئۆتۆنۆمیی کوردانی تێدا نەبوو."
+   },
+   "source": "Wikipedia: Treaty of Lausanne",
+   "confidence": "medium"
+  },
+  {
+   "id": "march_manifesto_1970",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 11,
+   "year": 1970,
+   "title": {
+    "ckb": "ڕاگەیاندراوی ١١ی ئازار"
+   },
+   "description": {
+    "ckb": "ڕێککەوتنی ئۆتۆنۆمی لە نێوان حکوومەتی عێراق و بزووتنەوەی کوردی ڕاگەیەنرا."
+   },
+   "source": "Wikipedia: Iraqi–Kurdish Autonomy Agreement of 1970",
+   "confidence": "medium"
+  },
+  {
+   "id": "kdp_founded",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 8,
+   "day": 16,
+   "year": 1946,
+   "title": {
+    "ckb": "دامەزراندنی پارتی دیموکراتی کوردستان"
+   },
+   "description": {
+    "ckb": "پارتی دیموکراتی کوردستان لە ساڵی ١٩٤٦ لە بەغدا دامەزرا و مستەفا بارزانی وەک سەرۆکی هەڵبژێردرا."
+   },
+   "source": "Wikipedia: Kurdistan Democratic Party",
+   "confidence": "medium"
+  },
+  {
+   "id": "puk_founded",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 6,
+   "day": 1,
+   "year": 1975,
+   "title": {
+    "ckb": "دامەزراندنی یەکێتیی نیشتمانیی کوردستان"
+   },
+   "description": {
+    "ckb": "یەکێتیی نیشتمانیی کوردستان لە ساڵی ١٩٧٥ دامەزرا."
+   },
+   "source": "Wikipedia: Patriotic Union of Kurdistan",
+   "confidence": "medium"
+  },
+  {
+   "id": "sardasht_chemical_attack",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 6,
+   "day": 28,
+   "year": 1987,
+   "title": {
+    "ckb": "کیمیابارانی سەردەشت"
+   },
+   "description": {
+    "ckb": "شاری سەردەشت لە ڕۆژهەڵاتی کوردستان بە چەکی کیمیایی بۆردومان کرا."
+   },
+   "source": "Wikipedia: Sardasht chemical attack",
+   "confidence": "medium"
+  },
+  {
+   "id": "uprising_1991",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 5,
+   "year": 1991,
+   "title": {
+    "ckb": "ڕاپەڕینی ١٩٩١"
+   },
+   "description": {
+    "ckb": "ڕاپەڕینی خەڵکی کوردستان دژی ڕژێمی عێراق لە ڕانیەوە دەستی پێکرد و بە شارەکانی تردا بڵاو بووەوە."
+   },
+   "source": "Wikipedia: 1991 uprisings in Iraq",
+   "confidence": "medium"
+  },
+  {
+   "id": "battle_of_hattin",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 7,
+   "day": 4,
+   "year": 1187,
+   "title": {
+    "ckb": "شەڕی حیتتین"
+   },
+   "description": {
+    "ckb": "سەڵاحەدینی ئەییووبی لە شەڕی حیتتین سوپای خاچپەرستانی تێکشکاند."
+   },
+   "source": "Wikipedia: Battle of Hattin",
+   "confidence": "medium"
+  },
+  {
+   "id": "jerusalem_recaptured",
+   "type": "event",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 2,
+   "year": 1187,
+   "title": {
+    "ckb": "گیرانەوەی قودس"
+   },
+   "description": {
+    "ckb": "سەڵاحەدینی ئەییووبی شاری قودسی گرتەوە."
+   },
+   "source": "Wikipedia: Siege of Jerusalem (1187)",
+   "confidence": "medium"
+  },
+  {
+   "id": "mustafa_barzani_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 14,
+   "year": 1903,
+   "title": {
+    "ckb": "لەدایکبوونی مستەفا بارزانی"
+   },
+   "description": {
+    "ckb": "ڕابەر و سەرکردەی بزووتنەوەی کوردی، لە بارزان لەدایک بوو."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mustafa_Barzani",
+   "confidence": "high"
+  },
+  {
+   "id": "qazi_muhammad_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 5,
+   "day": 1,
+   "year": 1893,
+   "title": {
+    "ckb": "لەدایکبوونی قازی محەمەد"
+   },
+   "description": {
+    "ckb": "سەرۆکی کۆماری مەهاباد، لە مەهاباد لەدایک بوو."
+   },
+   "source": "https://en.wikipedia.org/wiki/Qazi_Muhammad",
+   "confidence": "high"
+  },
+  {
+   "id": "celadet_bedirxan_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 4,
+   "day": 26,
+   "year": 1893,
+   "title": {
+    "ckb": "لەدایکبوونی جەلادەت عەلی بەدرخان"
+   },
+   "description": {
+    "ckb": "زمانناس و نووسەر و دامەزرێنەری ئەلفوبێی هاوار، لە ئیستانبوڵ لەدایک بوو."
+   },
+   "source": "https://en.wikipedia.org/wiki/Celadet_Al%C3%AE_Bedirxan",
+   "confidence": "high"
+  },
+  {
+   "id": "yilmaz_guney_birth",
+   "type": "birth",
+   "calendar": "gregorian",
+   "month": 4,
+   "day": 1,
+   "year": 1937,
+   "title": {
+    "ckb": "لەدایکبوونی یلماز گوونەی"
+   },
+   "description": {
+    "ckb": "دەرهێنەر و ئەکتەری سینەمایی کورد."
+   },
+   "source": "Wikipedia: Yılmaz Güney",
+   "confidence": "medium"
+  },
+  {
+   "id": "mustafa_barzani_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 1,
+   "year": 1979,
+   "title": {
+    "ckb": "کۆچی دوایی مستەفا بارزانی"
+   },
+   "description": {
+    "ckb": "ڕابەر و سەرکردەی بزووتنەوەی کوردی، لە واشنتۆن دی.سی کۆچی دوایی کرد."
+   },
+   "source": "https://en.wikipedia.org/wiki/Mustafa_Barzani",
+   "confidence": "high"
+  },
+  {
+   "id": "qazi_muhammad_execution",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 31,
+   "year": 1947,
+   "title": {
+    "ckb": "لە سێدارەدانی قازی محەمەد"
+   },
+   "description": {
+    "ckb": "سەرۆکی کۆماری مەهاباد لە چوارچرای مەهاباد لە سێدارە درا."
+   },
+   "source": "https://www.kurdistan24.net/en/story/904595",
+   "confidence": "high"
+  },
+  {
+   "id": "celadet_bedirxan_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 7,
+   "day": 15,
+   "year": 1951,
+   "title": {
+    "ckb": "کۆچی دوایی جەلادەت عەلی بەدرخان"
+   },
+   "description": {
+    "ckb": "زمانناس و نووسەر، لە دیمەشق کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Celadet Alî Bedirxan gives 15 July 1951; other sources may differ (needs a second source)",
+   "confidence": "medium"
+  },
+  {
+   "id": "saladin_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 3,
+   "day": 4,
+   "year": 1193,
+   "title": {
+    "ckb": "کۆچی دوایی سەڵاحەدینی ئەییووبی"
+   },
+   "description": {
+    "ckb": "دامەزرێنەری دەوڵەتی ئەییووبی، لە دیمەشق کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Saladin",
+   "confidence": "medium"
+  },
+  {
+   "id": "yilmaz_guney_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 9,
+   "day": 9,
+   "year": 1984,
+   "title": {
+    "ckb": "کۆچی دوایی یلماز گوونەی"
+   },
+   "description": {
+    "ckb": "دەرهێنەر و ئەکتەری سینەمایی کورد، لە پاریس کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Yılmaz Güney",
+   "confidence": "medium"
+  },
+  {
+   "id": "cigerxwin_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 10,
+   "day": 22,
+   "year": 1984,
+   "title": {
+    "ckb": "کۆچی دوایی جگەرخوێن"
+   },
+   "description": {
+    "ckb": "شاعیری گەورەی کورد."
+   },
+   "source": "Wikipedia: Cigerxwîn",
+   "confidence": "medium"
+  },
+  {
+   "id": "abdulla_goran_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 11,
+   "day": 18,
+   "year": 1962,
+   "title": {
+    "ckb": "کۆچی دوایی عەبدوڵڵا گۆڕان"
+   },
+   "description": {
+    "ckb": "شاعیری نوێخوازی کورد."
+   },
+   "source": "Wikipedia: Abdulla Goran",
+   "confidence": "medium"
+  },
+  {
+   "id": "sheikh_said_execution",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 6,
+   "day": 29,
+   "year": 1925,
+   "title": {
+    "ckb": "لە سێدارەدانی شێخ سەعید"
+   },
+   "description": {
+    "ckb": "سەرکردەی ڕاپەڕینی ١٩٢٥ لە دیاربەکر لە سێدارە درا."
+   },
+   "source": "Wikipedia: Sheikh Said",
+   "confidence": "medium"
+  },
+  {
+   "id": "seyid_riza_execution",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 11,
+   "day": 15,
+   "year": 1937,
+   "title": {
+    "ckb": "لە سێدارەدانی سەید ڕەزا"
+   },
+   "description": {
+    "ckb": "سەرکردەی ڕاپەڕینی دێرسیم لە ئەلازیغ لە سێدارە درا."
+   },
+   "source": "Wikipedia: Seyid Riza",
+   "confidence": "medium"
+  },
+  {
+   "id": "ghassemlou_assassination",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 7,
+   "day": 13,
+   "year": 1989,
+   "title": {
+    "ckb": "تیرۆرکردنی دکتۆر قاسملوو"
+   },
+   "description": {
+    "ckb": "دکتۆر عەبدولڕەحمان قاسملوو، سکرتێری پارتی دیموکراتی کوردستانی ئێران، لە ڤییەنا تیرۆر کرا."
+   },
+   "source": "Wikipedia: Abdul Rahman Ghassemlou",
+   "confidence": "medium"
+  },
+  {
+   "id": "sharafkandi_assassination",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 9,
+   "day": 17,
+   "year": 1992,
+   "title": {
+    "ckb": "تیرۆرکردنی دکتۆر سادق شەرەفکەندی"
+   },
+   "description": {
+    "ckb": "سکرتێری پارتی دیموکراتی کوردستانی ئێران لە بەرلین تیرۆر کرا."
+   },
+   "source": "Wikipedia: Sadegh Sharafkandi",
+   "confidence": "medium"
+  },
+  {
+   "id": "leyla_qasim_execution",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 5,
+   "day": 12,
+   "year": 1974,
+   "title": {
+    "ckb": "لە سێدارەدانی لەیلا قاسم"
+   },
+   "description": {
+    "ckb": "چالاکوانی کورد، لەلایەن ڕژێمی بەعسەوە لە سێدارە درا."
+   },
+   "source": "Wikipedia: Leyla Qasim",
+   "confidence": "medium"
+  },
+  {
+   "id": "jina_amini_death",
+   "type": "death",
+   "calendar": "gregorian",
+   "month": 9,
+   "day": 16,
+   "year": 2022,
+   "title": {
+    "ckb": "کۆچی دوایی ژینا (مەهسا) ئەمینی"
+   },
+   "description": {
+    "ckb": "کچێکی خەڵکی سەقز، دوای دەستگیرکرانی لەلایەن پۆلیسی ئەخلاقەوە لە نەخۆشخانە کۆچی دوایی کرد."
+   },
+   "source": "Wikipedia: Mahsa Amini",
+   "confidence": "medium"
+  }
+ ]
+}

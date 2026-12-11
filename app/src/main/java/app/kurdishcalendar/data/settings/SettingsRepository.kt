@@ -11,6 +11,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
+import app.kurdishcalendar.core.settings.WeekStart
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -26,6 +27,7 @@ class SettingsRepository(context: Context) {
         val language = stringPreferencesKey("language")
         val theme = stringPreferencesKey("theme")
         val hijriOffset = intPreferencesKey("hijri_offset")
+        val weekStart = stringPreferencesKey("week_start")
     }
 
     /** Emits settings on every change. Unreadable storage yields defaults instead of crashing. */
@@ -38,12 +40,18 @@ class SettingsRepository(context: Context) {
                 language = AppLanguage.fromTag(prefs[Keys.language]),
                 theme = AppTheme.fromId(prefs[Keys.theme]),
                 hijriOffset = AppSettings.clampHijriOffset(prefs[Keys.hijriOffset] ?: 0),
+                weekStart = WeekStart.fromId(prefs[Keys.weekStart]),
             )
         }
 
     /** Persists the language. Throws [IOException] if the write fails. */
     suspend fun setLanguage(language: AppLanguage) {
         store.edit { it[Keys.language] = language.tag }
+    }
+
+    /** Persists the first day of the week. Throws [IOException] if the write fails. */
+    suspend fun setWeekStart(weekStart: WeekStart) {
+        store.edit { it[Keys.weekStart] = weekStart.id }
     }
 
     /** Persists the Hijri day offset (clamped to the allowed range). Throws [IOException] if the write fails. */

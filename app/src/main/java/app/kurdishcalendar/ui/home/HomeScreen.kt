@@ -38,6 +38,9 @@ import app.kurdishcalendar.core.date.DayInfo
 import app.kurdishcalendar.core.date.KurdishMonth
 import app.kurdishcalendar.core.date.MonthGrid
 import app.kurdishcalendar.core.settings.AppLanguage
+import app.kurdishcalendar.core.settings.WeekStart
+import app.kurdishcalendar.ui.events.EventsSection
+import app.kurdishcalendar.ui.events.EventsState
 import app.kurdishcalendar.ui.calendar.MonthView
 import java.time.Duration
 import java.time.LocalDate
@@ -46,7 +49,14 @@ import kotlinx.coroutines.delay
 
 /** Home screen: month grid, selected-day card and navigation. */
 @Composable
-fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Unit) {
+fun HomeScreen(
+    language: AppLanguage,
+    hijriOffset: Int,
+    weekStart: WeekStart,
+    eventsState: EventsState,
+    onRetryEvents: () -> Unit,
+    onOpenSettings: () -> Unit,
+) {
     val today = rememberToday()
     val currentMonth = KurdishMonth.containing(today)
 
@@ -56,7 +66,7 @@ fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Un
 
     val selected = LocalDate.ofEpochDay(selectedEpoch)
     val shown = KurdishMonth.fromIndex(shownIndex.coerceIn(KurdishMonth.MIN.index, KurdishMonth.MAX.index))
-    val grid = remember(shown) { MonthGrid.create(shown) }
+    val grid = remember(shown, weekStart) { MonthGrid.create(shown, weekStart.day) }
     val info = remember(selected, hijriOffset) { DayInfo.of(selected, hijriOffset) }
     val showTodayButton = selected != today || shown != currentMonth
 
@@ -84,6 +94,8 @@ fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Un
                 today = today,
                 selected = selected,
                 language = language,
+                weekStart = weekStart.day,
+                eventCount = { date -> (eventsState as? EventsState.Ready)?.index?.eventsOn(date)?.size ?: 0 },
                 canGoPrevious = shown.index > KurdishMonth.MIN.index,
                 canGoNext = shown.index < KurdishMonth.MAX.index,
                 onPrevious = { shownIndex = shown.index - 1 },
@@ -106,6 +118,13 @@ fun HomeScreen(language: AppLanguage, hijriOffset: Int, onOpenSettings: () -> Un
                 language = language,
                 isToday = selected == today,
                 modifier = Modifier.padding(vertical = 8.dp),
+            )
+            EventsSection(
+                state = eventsState,
+                date = selected,
+                language = language,
+                onRetry = onRetryEvents,
+                modifier = Modifier.padding(bottom = 24.dp),
             )
         }
     }

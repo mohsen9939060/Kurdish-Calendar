@@ -9,6 +9,7 @@ import app.kurdishcalendar.KurdishCalendarApp
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
+import app.kurdishcalendar.core.settings.WeekStart
 import app.kurdishcalendar.data.settings.SettingsRepository
 import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +34,8 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
     fun selectLanguage(language: AppLanguage) = save { repository.setLanguage(language) }
 
     fun selectTheme(theme: AppTheme) = save { repository.setTheme(theme) }
+
+    fun selectWeekStart(weekStart: WeekStart) = save { repository.setWeekStart(weekStart) }
 
     fun selectHijriOffset(offset: Int) = save { repository.setHijriOffset(offset) }
 

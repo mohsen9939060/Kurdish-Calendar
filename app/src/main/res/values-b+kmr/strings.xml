@@ -106,4 +106,18 @@
         <item>Şe</item>
         <item>Yek</item>
     </string-array>
+    <string name="events_title">Bûyer û rojên taybet</string>
+    <string name="events_loading">Bûyer tên barkirin…</string>
+    <string name="events_error">Bûyer nehatin barkirin.</string>
+    <string name="events_retry">Dîsa biceribîne</string>
+    <string name="events_empty">Ji bo vê rojê tu bûyer an roja taybet nehatiye tomarkirin.</string>
+    <string name="event_type_occasion">Roja taybet</string>
+    <string name="event_type_event">Bûyer</string>
+    <string name="event_type_birth">Jidayikbûn</string>
+    <string name="event_type_death">Koça dawî</string>
+    <string name="event_source">Çavkanî: %1$s</string>
+    <string name="confidence_medium">Pêbawerî: navîn — hê careke din nehatiye piştrastkirin</string>
+    <string name="confidence_low">Pêbawerî: kêm</string>
+    <string name="events_count_description">%1$s bûyer</string>
+    <string name="week_start_title">Destpêka hefteyê</string>
 </resources>

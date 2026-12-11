@@ -26,6 +26,14 @@ class SettingsParsingTest {
     }
 
     @Test
+    fun weekStartRoundTripsAndFallsBack() {
+        WeekStart.entries.forEach { assertEquals(it, WeekStart.fromId(it.id)) }
+        assertEquals(WeekStart.SATURDAY, WeekStart.fromId(null))
+        assertEquals(WeekStart.SATURDAY, WeekStart.fromId("friday"))
+        assertEquals(java.time.DayOfWeek.MONDAY, WeekStart.MONDAY.day)
+    }
+
+    @Test
     fun hijriOffsetIsClamped() {
         assertEquals(-2, AppSettings.clampHijriOffset(-9))
         assertEquals(2, AppSettings.clampHijriOffset(9))

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -22,10 +24,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -37,6 +44,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import app.kurdishcalendar.R
 import app.kurdishcalendar.core.date.KurdishCalendar
@@ -46,9 +54,6 @@ import app.kurdishcalendar.core.settings.AppLanguage
 import java.time.DayOfWeek
 import java.time.LocalDate
 
-/** First column of the week. Saturday is the traditional start in Kurdistan. */
-private val WeekStart = DayOfWeek.SATURDAY
-
 /** Month grid with a header (month name, Gregorian span, previous/next buttons). */
 @Composable
 fun MonthView(
@@ -56,6 +61,8 @@ fun MonthView(
     today: LocalDate,
     selected: LocalDate,
     language: AppLanguage,
+    weekStart: DayOfWeek,
+    eventCount: (LocalDate) -> Int,
     canGoPrevious: Boolean,
     canGoNext: Boolean,
     onPrevious: () -> Unit,
@@ -68,6 +75,7 @@ fun MonthView(
     val kurdishMonths = stringArrayResource(R.array.months_kurdish)
     val gregorianMonths = stringArrayResource(R.array.months_gregorian)
     val todayLabel = stringResource(R.string.today_title)
+    val eventsTemplate = stringResource(R.string.events_count_description)
 
     fun n(value: Int) = formatNumber(value, language)
 
@@ -82,7 +90,32 @@ fun MonthView(
         else -> "${gregorianMonths[first.monthValue - 1]} ${n(first.year)}"
     }
 
-    Column(modifier) {
+    // Swipe sideways to change month. In right-to-left layouts the directions are mirrored.
+    val layoutDirection = LocalLayoutDirection.current
+    val thresholdPx = with(LocalDensity.current) { 64.dp.toPx() }
+    val latestPrevious by rememberUpdatedState(onPrevious)
+    val latestNext by rememberUpdatedState(onNext)
+    val latestCanPrevious by rememberUpdatedState(canGoPrevious)
+    val latestCanNext by rememberUpdatedState(canGoNext)
+    val swipeModifier = Modifier.pointerInput(layoutDirection, thresholdPx) {
+        var total = 0f
+        detectHorizontalDragGestures(
+            onDragStart = { total = 0f },
+            onDragCancel = { total = 0f },
+            onDragEnd = {
+                val rtl = layoutDirection == LayoutDirection.Rtl
+                val towardNext = if (rtl) total > thresholdPx else total < -thresholdPx
+                val towardPrevious = if (rtl) total < -thresholdPx else total > thresholdPx
+                if (towardNext && latestCanNext) latestNext() else if (towardPrevious && latestCanPrevious) latestPrevious()
+            },
+            onHorizontalDrag = { change, amount ->
+                change.consume()
+                total += amount
+            },
+        )
+    }
+
+    Column(modifier.then(swipeModifier)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onPrevious, enabled = canGoPrevious, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.month_previous))
@@ -112,7 +145,7 @@ fun MonthView(
         Spacer(Modifier.height(8.dp))
 
         // Weekday header: columns follow WeekStart; arrays are Monday-first (DayOfWeek.value - 1).
-        val columns = List(7) { WeekStart.plus(it.toLong()) }
+        val columns = List(7) { weekStart.plus(it.toLong()) }
         Row(Modifier.fillMaxWidth()) {
             columns.forEach { day ->
                 val index = day.value - 1
@@ -136,6 +169,7 @@ fun MonthView(
                         val date = grid.dateOf(dayNumber)
                         val isToday = date == today
                         val weekday = weekdays[date.dayOfWeek.value - 1]
+                        val events = eventCount(date)
                         val kurdish = KurdishCalendar.fromGregorian(date)
                         val description = buildString {
                             append(weekday).append(", ")
@@ -143,6 +177,7 @@ fun MonthView(
                             append(", ")
                             append(n(date.dayOfMonth)).append(' ').append(gregorianMonths[date.monthValue - 1]).append(' ').append(n(date.year))
                             if (isToday) append(", ").append(todayLabel)
+                            if (events > 0) append(", ").append(eventsTemplate.format(n(events)))
                         }
                         DayCell(
                             modifier = Modifier.weight(1f),
@@ -151,6 +186,7 @@ fun MonthView(
                             isToday = isToday,
                             isSelected = date == selected,
                             isFriday = date.dayOfWeek == DayOfWeek.FRIDAY,
+                            hasEvents = events > 0,
                             description = description,
                             onClick = { onSelect(date) },
                         )
@@ -173,6 +209,7 @@ private fun DayCell(
     isToday: Boolean,
     isSelected: Boolean,
     isFriday: Boolean,
+    hasEvents: Boolean,
     description: String,
     onClick: () -> Unit,
 ) {
@@ -203,6 +240,13 @@ private fun DayCell(
         Column(Modifier.clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
             Text(text = kurdishDay, style = MaterialTheme.typography.bodyLarge, color = numberColor)
             Text(text = gregorianDay, style = MaterialTheme.typography.labelSmall, color = smallColor)
+            // Dot = this day has entries (shape marker, not only color).
+            Box(
+                Modifier
+                    .padding(top = 2.dp)
+                    .size(5.dp)
+                    .background(if (hasEvents) (if (isToday) scheme.onPrimary else scheme.primary) else Color.Transparent, CircleShape),
+            )
         }
     }
 }

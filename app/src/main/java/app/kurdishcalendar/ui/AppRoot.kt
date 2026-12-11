@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.kurdishcalendar.R
 import app.kurdishcalendar.core.settings.AppSettings
+import app.kurdishcalendar.ui.events.EventsViewModel
 import app.kurdishcalendar.ui.home.HomeScreen
 import app.kurdishcalendar.ui.i18n.ProvideAppLanguage
 import app.kurdishcalendar.ui.settings.SettingsScreen
@@ -39,6 +40,8 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     val viewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)
     val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val saveFailed by viewModel.saveFailed.collectAsStateWithLifecycle()
+    val eventsViewModel: EventsViewModel = viewModel(factory = EventsViewModel.Factory)
+    val eventsState by eventsViewModel.state.collectAsStateWithLifecycle()
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
 
     // While loading, use defaults so the first frame already has valid colors and strings.
@@ -66,6 +69,9 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                         Screen.HOME -> HomeScreen(
                             language = current.language,
                             hijriOffset = current.hijriOffset,
+                            weekStart = current.weekStart,
+                            eventsState = eventsState,
+                            onRetryEvents = eventsViewModel::retry,
                             onOpenSettings = { screen = Screen.SETTINGS },
                         )
                         Screen.SETTINGS -> SettingsScreen(
@@ -73,6 +79,7 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             saveFailed = saveFailed,
                             onSelectLanguage = viewModel::selectLanguage,
                             onSelectTheme = viewModel::selectTheme,
+                            onSelectWeekStart = viewModel::selectWeekStart,
                             onSelectHijriOffset = viewModel::selectHijriOffset,
                             onBack = { screen = Screen.HOME },
                         )

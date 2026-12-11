@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -47,6 +48,7 @@ import app.kurdishcalendar.core.format.formatNumber
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
+import app.kurdishcalendar.core.settings.WeekStart
 import app.kurdishcalendar.ui.theme.ThemePalette
 import app.kurdishcalendar.ui.theme.paletteFor
 
@@ -72,6 +74,7 @@ fun SettingsScreen(
     saveFailed: Boolean,
     onSelectLanguage: (AppLanguage) -> Unit,
     onSelectTheme: (AppTheme) -> Unit,
+    onSelectWeekStart: (WeekStart) -> Unit,
     onSelectHijriOffset: (Int) -> Unit,
     onBack: () -> Unit,
 ) {
@@ -115,6 +118,15 @@ fun SettingsScreen(
                     label = stringResource(theme.labelRes()),
                     onClick = { onSelectTheme(theme) },
                     leading = { ThemeSwatch(paletteFor(theme)) },
+                )
+            }
+            SectionTitle(R.string.week_start_title)
+            val weekdayNames = stringArrayResource(R.array.weekdays)
+            WeekStart.entries.forEach { option ->
+                OptionRow(
+                    selected = option == settings.weekStart,
+                    label = weekdayNames[option.day.value - 1],
+                    onClick = { onSelectWeekStart(option) },
                 )
             }
             HijriOffsetSection(

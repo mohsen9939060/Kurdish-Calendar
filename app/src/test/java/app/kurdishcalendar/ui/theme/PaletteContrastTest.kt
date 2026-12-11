@@ -25,6 +25,8 @@ class PaletteContrastTest {
             check(theme, "onBackground/background", p.onBackground.toArgb(), p.background.toArgb(), 4.5)
             check(theme, "onSurface/surface", p.onSurface.toArgb(), p.surface.toArgb(), 4.5)
             check(theme, "onSurface/surfaceVariant", p.onSurface.toArgb(), p.surfaceVariant.toArgb(), 4.5)
+            check(theme, "primary/background text", p.primary.toArgb(), p.background.toArgb(), 4.5)
+            check(theme, "primary/surface text", p.primary.toArgb(), p.surface.toArgb(), 4.5)
             check(theme, "primary/surfaceVariant", p.primary.toArgb(), p.surfaceVariant.toArgb(), 4.5)
             check(theme, "secondary/background", p.secondary.toArgb(), p.background.toArgb(), 4.5)
             check(theme, "onSurfaceVariant/background", p.onSurfaceVariant.toArgb(), p.background.toArgb(), 4.5)

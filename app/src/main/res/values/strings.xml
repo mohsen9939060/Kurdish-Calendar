@@ -106,4 +106,18 @@
         <item>ش</item>
         <item>ی</item>
     </string-array>
+    <string name="events_title">ڕووداو و بۆنەکان</string>
+    <string name="events_loading">ڕووداوەکان بار دەکرێن…</string>
+    <string name="events_error">ڕووداوەکان بار نەکران.</string>
+    <string name="events_retry">دووبارە هەوڵ بدەرەوە</string>
+    <string name="events_empty">بۆ ئەم ڕۆژە هیچ ڕووداو یان بۆنەیەک تۆمار نەکراوە.</string>
+    <string name="event_type_occasion">بۆنە</string>
+    <string name="event_type_event">ڕووداو</string>
+    <string name="event_type_birth">لەدایکبوون</string>
+    <string name="event_type_death">کۆچی دوایی</string>
+    <string name="event_source">سەرچاوە: %1$s</string>
+    <string name="confidence_medium">متمانە: مامناوەند — هێشتا دووبارە پشتڕاست نەکراوەتەوە</string>
+    <string name="confidence_low">متمانە: کەم</string>
+    <string name="events_count_description">%1$s ڕووداو</string>
+    <string name="week_start_title">سەرەتای هەفتە</string>
 </resources>

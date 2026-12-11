@@ -6,6 +6,7 @@ data class AppSettings(
     val theme: AppTheme = AppTheme.Default,
     /** Days added to the computed Hijri date (moon sighting differs by region), within the allowed range. */
     val hijriOffset: Int = 0,
+    val weekStart: WeekStart = WeekStart.Default,
 ) {
     companion object {
         const val MIN_HIJRI_OFFSET = -2

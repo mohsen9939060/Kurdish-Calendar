@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0 - Events data layer, week start, swipe
+- Events: JSON data file (34 entries: occasions, events, births, deaths) with source and confidence per entry; strict parser and validator that skips bad entries; offline loading with loading/error/empty states and retry.
+- Newroz stored as a fixed Gregorian occasion on 21 March.
+- Month grid shows a dot on days with entries; the selected day lists them under the day card.
+- New setting: first day of the week (Saturday, Sunday or Monday).
+- Swipe sideways on the month grid to change month (mirrored in right-to-left).
+- Tests validate the real data file (every CI run), the JSON parser, parser rules and date lookup.
+
 ## 0.4.0 - Month view
 - Home screen shows a Kurdish month grid (Saturday-first, Friday highlighted) with Kurdish and Gregorian day numbers.
 - Previous/next month, "today" button, today (filled) and selected day (outlined) markers.
