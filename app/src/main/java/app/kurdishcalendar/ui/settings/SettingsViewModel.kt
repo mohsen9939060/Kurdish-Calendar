@@ -35,6 +35,8 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
 
     fun selectTheme(theme: AppTheme) = save { repository.setTheme(theme) }
 
+    fun toggleFavorite(eventId: String) = save { repository.toggleFavorite(eventId) }
+
     fun selectWeekStart(weekStart: WeekStart) = save { repository.setWeekStart(weekStart) }
 
     fun selectHijriOffset(offset: Int) = save { repository.setHijriOffset(offset) }

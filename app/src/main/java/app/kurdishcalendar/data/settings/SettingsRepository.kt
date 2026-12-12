@@ -7,6 +7,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
@@ -28,6 +29,7 @@ class SettingsRepository(context: Context) {
         val theme = stringPreferencesKey("theme")
         val hijriOffset = intPreferencesKey("hijri_offset")
         val weekStart = stringPreferencesKey("week_start")
+        val favorites = stringSetPreferencesKey("favorite_events")
     }
 
     /** Emits settings on every change. Unreadable storage yields defaults instead of crashing. */
@@ -41,12 +43,20 @@ class SettingsRepository(context: Context) {
                 theme = AppTheme.fromId(prefs[Keys.theme]),
                 hijriOffset = AppSettings.clampHijriOffset(prefs[Keys.hijriOffset] ?: 0),
                 weekStart = WeekStart.fromId(prefs[Keys.weekStart]),
+                favorites = prefs[Keys.favorites] ?: emptySet(),
             )
         }
 
     /** Persists the language. Throws [IOException] if the write fails. */
     suspend fun setLanguage(language: AppLanguage) {
         store.edit { it[Keys.language] = language.tag }
+    }
+
+    /** Adds or removes an event from the favorites. Throws [IOException] if the write fails. */
+    suspend fun toggleFavorite(eventId: String) {
+        store.edit { prefs ->
+            prefs[Keys.favorites] = AppSettings.toggleFavorite(prefs[Keys.favorites] ?: emptySet(), eventId)
+        }
     }
 
     /** Persists the first day of the week. Throws [IOException] if the write fails. */

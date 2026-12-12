@@ -3,7 +3,7 @@
 ## 1. خلاصه
 - اپ اندروید تقویم کوردی: مناسبت‌ها، رویدادهای تاریخی، تولد/درگذشت چهره‌های کورد؛ میلادی و قمری به‌عنوان ویژگی جانبی.
 - کاملاً آفلاین. زبان‌ها: سۆرانی (ckb, RTL) و کورمانجی (kmr, LTR).
-- نسخه فعلی: **0.7.0** (مرحله ۶b) — تاریخ: 2026-12-09
+- نسخه فعلی: **0.8.0** (مرحله ۷) — تاریخ: 2026-12-09
 
 ## 2. پلتفرم، زبان، فناوری، ترجیحات
 - Android فقط. Kotlin + Jetpack Compose + Material3. minSdk 26، target/compile 35.
@@ -32,6 +32,8 @@
 - رویدادها: فایل assets/events/events.json (schemaVersion 1). هر مورد: id, type(occasion|event|birth|death), calendar(gregorian|kurdish), month, day, year(null فقط برای occasion), title/description {ckb, kmr?}, source, confidence(high|medium|low). high فقط وقتی مجاز است که source یک URL باشد و در همان نشست با منبع بررسی شده باشد؛ medium = معروف ولی دوباره راستی‌آزمایی نشده. kmr اختیاری و با fallback به ckb (تصمیم 4B).
 - پارسر JSON خودمان (core/json/MiniJson.kt): Kotlin خالص تا تست‌های JVM بدون Android اجرا شوند و وابستگی اضافه نشود. EventParser موارد خراب را رد و گزارش می‌کند، بقیه می‌مانند. تست EventDataFileTest فایل واقعی را در هر CI اعتبارسنجی می‌کند.
 - شروع هفته تنظیم‌پذیر (شنبه/یکشنبه/دوشنبه، پیش‌فرض شنبه)؛ کشیدن انگشت روی گرید ماه را عوض می‌کند (در RTL جهت‌ها معکوس).
+- جستجو: core/events/EventSearch.kt (نرمال‌سازی حروف کوردی/عربی/لاتین و ارقام، همه‌ی کلمات باید پیدا شوند)، EventDates.nextOccurrence برای «نمایش در تقویم». علاقه‌مندی‌ها: مجموعه‌ی idها در DataStore (favorite_events)، فقط روی دستگاه؛ Backup (مرحله ۸) باید شامل آن شود.
+- وضعیت روز انتخابی و ماه نمایش‌داده‌شده در AppRoot نگهداری می‌شود (برای حرکت دادن تقویم از جستجو).
 - نمای ماه: منطق خالص در core/date/MonthGrid.kt (KurdishMonth، MonthGrid)؛ هفته از شنبه شروع می‌شود (ثابت فعلاً)؛ جمعه با رنگ secondary؛ دامنه‌ی ناوبری سال‌های کوردی ۲۶۰۰..۲۸۰۰ (میلادی ۱۹۰۰..۲۱۰۰). امروز = پر، روز انتخاب‌شده = قاب (فقط به رنگ وابسته نیست).
 - ناوبری ساده با state (Home/Settings) بدون کتابخانه‌ی navigation.
 - داده رویدادها JSON جدا از کد با فیلدهای source و confidence (مرحله ۵).
@@ -59,7 +61,9 @@
 - .../core/events/KurdishEvent.kt, EventParser.kt, EventIndex.kt — مدل، اعتبارسنجی، جست‌وجوی روز
 - .../core/settings/WeekStart.kt — شروع هفته
 - .../data/events/EventRepository.kt — خواندن assets
-- .../ui/events/EventsState.kt, EventsViewModel.kt, EventsSection.kt — وضعیت و نمایش رویدادها
+- .../ui/events/EventsState.kt, EventsViewModel.kt, EventsSection.kt, EventCard.kt — وضعیت، فهرست روز، کارت رویداد با دکمه‌ی دلخواه
+- .../ui/search/SearchScreen.kt — جستجو، فیلتر، نتایج
+- .../core/events/EventSearch.kt, EventDates.kt — جستجو و تاریخ بعدی
 - app/src/main/assets/events/events.json — داده
 - .../ui/calendar/MonthView.kt — هدر، ردیف روزهای هفته، گرید، نقطه‌ی رویداد، swipe
 - .../ui/home/HomeScreen.kt, TodayCard.kt, MoonIcon.kt — صفحه اصلی (ماه + کارت روز انتخابی)، کارت، نقاشی ماه
@@ -75,7 +79,7 @@
 - ✅ 5 لایه داده + ۳۴ رویداد (در 0.7.0: ۴۹ مورد، ۲۹ high، ۲۰ medium)
 - ✅ 6a راستی‌آزمایی + ۳ رویداد
 - ✅ 6b ۴ رویداد تأییدشده + ۸ مورد medium (کل ۴۹: ۲۹ high، ۲۰ medium)
-- ⏳ 7 جستجو و فیلتر
+- ✅ 7 جستجو و فیلتر + علاقه‌مندی‌ها
 - ⏳ 8 Backup/Restore
 - ⏳ 9 عیب‌یابی
 - ⏳ 10 انتشار (امضا، Release)
@@ -85,7 +89,7 @@
 - کد در محیط من کامپایل نشده؛ اولین build در Actions تست واقعی است.
 - ‎«2 صفر» در پیام کاربر را به‌صورت «اصلاح ±۲ روز با پیش‌فرض ۰» تفسیر کردم؛ اگر منظور چیز دیگری بود بگویید.
 - تاریخ قمری محاسباتی است و ممکن است ۱ تا ۲ روز با رؤیت محلی فرق کند.
-- MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۴۵ تست) با Kotlin واقعی اجرا شد.
+- SearchScreen/EventCard/AppRoot/MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۵۶ تست) با Kotlin واقعی اجرا شد.
 - «۲ ۰» پیام قبلی کاربر را «اصلاح قمری ±۲ با پیش‌فرض ۰» تفسیر کرده‌ام (تأیید ضمنی).
 - Moon icon و TodayCard فقط ذهنی بازبینی شده‌اند (Compose در محیط من کامپایل نمی‌شود)؛ منطق تاریخ با Kotlin واقعی اجرا و با کتابخانه‌های مستقل Python مقایسه شده است.
 - متن‌های سۆرانی/کورمانجی رابط را من نوشته‌ام؛ نیاز به بازبینی گویشور بومی دارد.
@@ -99,15 +103,16 @@
 - ✅ شروع هفته و swipe اضافه شد.
 - ❓ ۲۰ مورد medium (بیشترشان در انتظار راستی‌آزمایی؛ ۸ مورد جدید: jalal_talabani_birth/death, ahmed_kaya_birth/death, sherko_bekas_birth/death, mehmed_uzun_death, idris_barzani_death). ۱۲ مورد قبلی: march_manifesto_1970, sardasht_chemical_attack, uprising_1991, yilmaz_guney_birth/death, celadet_bedirxan_death (ویکی‌پدیا ۱۵ ژوئیه ۱۹۵۱؛ منبع دوم لازم), cigerxwin_death, abdulla_goran_death, sheikh_said_execution, seyid_riza_execution, leyla_qasim_execution, jina_amini_death.
 - ❓ متن کورمانجی رویدادها هنوز نیست (fallback به سۆرانی). کی ترجمه شود؟ (پیشنهاد: بعد از مرحله ۶)
-- ❓ نتیجه build نسخه 0.7.0 و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
+- ❓ نتیجه build نسخه 0.8.0 (و مراحل قبل؛ هنوز هیچ build واقعی را گزارش نکرده‌اید) و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
 - ✅ پاسخ داده شد: نوروز ۲۱ مارس به‌عنوان رویداد ثابت (مرحله ۵)، تنظیم اصلاح قمری اضافه شد.
 - ⏸ نمونه Manual.html (اختیاری).
 - ⏸ در مرحله ۱۰: keystore و GitHub Secrets.
 
 ## 8. قدم بعدی
-> «ok مرحله ۷» — جستجو و فیلتر (دسته‌ها، علاقه‌مندی‌ها). پیشنهاد: ترجمه‌ی کورمانجی متن رویدادها و ارتقای مواردی medium در مرحله‌ای جدا (۶c) بعد از دریافت فهرست مطلوب شما.
+> «ok مرحله ۸» — Backup/Restore: خروجی و ورودی یک فایل JSON از تنظیمات و علاقه‌مندی‌ها (با Storage Access Framework، بدون مجوز اضافه).
 
 ## 9. CHANGELOG کوتاه
+- 0.8.0: جستجو، فیلتر، علاقه‌مندی.
 - 0.7.0: ۴ مورد تأییدشده + ۸ مورد medium.
 - 0.6.0: راستی‌آزمایی ۹ مورد، ۳ رویداد جدید.
 - 0.5.0: لایه‌ی داده + ۳۴ رویداد، شروع هفته، swipe.

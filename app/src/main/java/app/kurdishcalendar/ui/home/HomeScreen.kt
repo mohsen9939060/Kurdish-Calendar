@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -24,7 +25,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,30 +39,36 @@ import app.kurdishcalendar.core.date.KurdishMonth
 import app.kurdishcalendar.core.date.MonthGrid
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.WeekStart
+import app.kurdishcalendar.ui.calendar.MonthView
 import app.kurdishcalendar.ui.events.EventsSection
 import app.kurdishcalendar.ui.events.EventsState
-import app.kurdishcalendar.ui.calendar.MonthView
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalDateTime
 import kotlinx.coroutines.delay
 
-/** Home screen: month grid, selected-day card and navigation. */
+/**
+ * Home screen: month grid, selected-day card and events. The selected day and the shown month are
+ * owned by the caller so that other screens (search) can move the calendar.
+ */
 @Composable
 fun HomeScreen(
     language: AppLanguage,
     hijriOffset: Int,
     weekStart: WeekStart,
     eventsState: EventsState,
+    favorites: Set<String>,
+    selectedEpoch: Long,
+    shownIndex: Int,
+    onSelectedEpochChange: (Long) -> Unit,
+    onShownIndexChange: (Int) -> Unit,
+    onToggleFavorite: (String) -> Unit,
     onRetryEvents: () -> Unit,
+    onOpenSearch: () -> Unit,
     onOpenSettings: () -> Unit,
 ) {
     val today = rememberToday()
     val currentMonth = KurdishMonth.containing(today)
-
-    // Saved across rotation and process death (plain Long/Int values).
-    var selectedEpoch by rememberSaveable { mutableStateOf(today.toEpochDay()) }
-    var shownIndex by rememberSaveable { mutableStateOf(currentMonth.index) }
 
     val selected = LocalDate.ofEpochDay(selectedEpoch)
     val shown = KurdishMonth.fromIndex(shownIndex.coerceIn(KurdishMonth.MIN.index, KurdishMonth.MAX.index))
@@ -82,8 +88,13 @@ fun HomeScreen(
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.semantics { heading() },
             )
-            IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+            Row {
+                IconButton(onClick = onOpenSearch, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search_title))
+                }
+                IconButton(onClick = onOpenSettings, modifier = Modifier.size(48.dp)) {
+                    Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+                }
             }
         }
         Column(
@@ -98,15 +109,15 @@ fun HomeScreen(
                 eventCount = { date -> (eventsState as? EventsState.Ready)?.index?.eventsOn(date)?.size ?: 0 },
                 canGoPrevious = shown.index > KurdishMonth.MIN.index,
                 canGoNext = shown.index < KurdishMonth.MAX.index,
-                onPrevious = { shownIndex = shown.index - 1 },
-                onNext = { shownIndex = shown.index + 1 },
-                onSelect = { selectedEpoch = it.toEpochDay() },
+                onPrevious = { onShownIndexChange(shown.index - 1) },
+                onNext = { onShownIndexChange(shown.index + 1) },
+                onSelect = { onSelectedEpochChange(it.toEpochDay()) },
             )
             if (showTodayButton) {
                 TextButton(
                     onClick = {
-                        selectedEpoch = today.toEpochDay()
-                        shownIndex = currentMonth.index
+                        onSelectedEpochChange(today.toEpochDay())
+                        onShownIndexChange(currentMonth.index)
                     },
                     modifier = Modifier.align(Alignment.CenterHorizontally).heightIn(min = 48.dp),
                 ) {
@@ -123,6 +134,8 @@ fun HomeScreen(
                 state = eventsState,
                 date = selected,
                 language = language,
+                favorites = favorites,
+                onToggleFavorite = onToggleFavorite,
                 onRetry = onRetryEvents,
                 modifier = Modifier.padding(bottom = 24.dp),
             )

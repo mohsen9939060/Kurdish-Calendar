@@ -120,4 +120,13 @@
     <string name="confidence_low">Pêbawerî: kêm</string>
     <string name="events_count_description">%1$s bûyer</string>
     <string name="week_start_title">Destpêka hefteyê</string>
+    <string name="search_title">Lêgerîn</string>
+    <string name="search_hint">Di bûyer û rojên taybet de bigere</string>
+    <string name="search_clear">Paqij bike</string>
+    <string name="filter_favorites">Hezkirî</string>
+    <string name="favorite_label">Hezkirî</string>
+    <string name="results_count">%1$s encam</string>
+    <string name="results_empty">Tu encam nehat dîtin.</string>
+    <string name="results_empty_favorites">Te hê tu hezkirî nîşan nekiriye.</string>
+    <string name="show_on_calendar">Di salnameyê de nîşan bide</string>
 </resources>

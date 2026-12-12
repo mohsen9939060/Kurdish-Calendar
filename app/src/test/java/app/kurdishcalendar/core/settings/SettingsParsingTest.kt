@@ -34,6 +34,14 @@ class SettingsParsingTest {
     }
 
     @Test
+    fun favoritesToggleAddsAndRemoves() {
+        val added = AppSettings.toggleFavorite(emptySet(), "newroz")
+        assertEquals(setOf("newroz"), added)
+        assertEquals(setOf("newroz", "hawar"), AppSettings.toggleFavorite(added, "hawar"))
+        assertEquals(emptySet<String>(), AppSettings.toggleFavorite(added, "newroz"))
+    }
+
+    @Test
     fun hijriOffsetIsClamped() {
         assertEquals(-2, AppSettings.clampHijriOffset(-9))
         assertEquals(2, AppSettings.clampHijriOffset(9))

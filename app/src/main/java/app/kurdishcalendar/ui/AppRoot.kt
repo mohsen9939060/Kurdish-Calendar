@@ -20,16 +20,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.kurdishcalendar.R
+import app.kurdishcalendar.core.date.KurdishMonth
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.ui.events.EventsViewModel
 import app.kurdishcalendar.ui.home.HomeScreen
 import app.kurdishcalendar.ui.i18n.ProvideAppLanguage
+import app.kurdishcalendar.ui.search.SearchScreen
 import app.kurdishcalendar.ui.settings.SettingsScreen
 import app.kurdishcalendar.ui.settings.SettingsViewModel
 import app.kurdishcalendar.ui.theme.KurdishCalendarTheme
 import app.kurdishcalendar.ui.theme.paletteFor
+import java.time.LocalDate
 
-private enum class Screen { HOME, SETTINGS }
+private enum class Screen { HOME, SETTINGS, SEARCH }
 
 /**
  * App root: applies the saved theme and language, shows a loading state until settings are read,
@@ -42,7 +45,11 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     val saveFailed by viewModel.saveFailed.collectAsStateWithLifecycle()
     val eventsViewModel: EventsViewModel = viewModel(factory = EventsViewModel.Factory)
     val eventsState by eventsViewModel.state.collectAsStateWithLifecycle()
+
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
+    // Calendar position lives here so the search screen can move it. Plain Long/Int: saved across rotation.
+    var selectedEpoch by rememberSaveable { mutableStateOf(LocalDate.now().toEpochDay()) }
+    var shownIndex by rememberSaveable { mutableStateOf(KurdishMonth.containing(LocalDate.now()).index) }
 
     // While loading, use defaults so the first frame already has valid colors and strings.
     val current = loaded ?: AppSettings.Default
@@ -50,7 +57,7 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     LaunchedEffect(dark) { onSystemBarsDark(dark) }
 
     // Registered outside the localized context: BackHandler needs the original activity context.
-    BackHandler(enabled = loaded != null && screen == Screen.SETTINGS) { screen = Screen.HOME }
+    BackHandler(enabled = loaded != null && screen != Screen.HOME) { screen = Screen.HOME }
 
     KurdishCalendarTheme(current.theme) {
         ProvideAppLanguage(current.language) {
@@ -71,8 +78,28 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             hijriOffset = current.hijriOffset,
                             weekStart = current.weekStart,
                             eventsState = eventsState,
+                            favorites = current.favorites,
+                            selectedEpoch = selectedEpoch,
+                            shownIndex = shownIndex,
+                            onSelectedEpochChange = { selectedEpoch = it },
+                            onShownIndexChange = { shownIndex = it },
+                            onToggleFavorite = viewModel::toggleFavorite,
                             onRetryEvents = eventsViewModel::retry,
+                            onOpenSearch = { screen = Screen.SEARCH },
                             onOpenSettings = { screen = Screen.SETTINGS },
+                        )
+                        Screen.SEARCH -> SearchScreen(
+                            eventsState = eventsState,
+                            language = current.language,
+                            favorites = current.favorites,
+                            onToggleFavorite = viewModel::toggleFavorite,
+                            onRetryEvents = eventsViewModel::retry,
+                            onShowOnCalendar = { date ->
+                                selectedEpoch = date.toEpochDay()
+                                shownIndex = KurdishMonth.containing(date).index
+                                screen = Screen.HOME
+                            },
+                            onBack = { screen = Screen.HOME },
                         )
                         Screen.SETTINGS -> SettingsScreen(
                             settings = current,

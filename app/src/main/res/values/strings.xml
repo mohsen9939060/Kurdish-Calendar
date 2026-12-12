@@ -120,4 +120,13 @@
     <string name="confidence_low">متمانە: کەم</string>
     <string name="events_count_description">%1$s ڕووداو</string>
     <string name="week_start_title">سەرەتای هەفتە</string>
+    <string name="search_title">گەڕان</string>
+    <string name="search_hint">بگەڕێ لە ڕووداو و بۆنەکان</string>
+    <string name="search_clear">پاککردنەوە</string>
+    <string name="filter_favorites">دڵخوازەکان</string>
+    <string name="favorite_label">دڵخواز</string>
+    <string name="results_count">%1$s ئەنجام</string>
+    <string name="results_empty">هیچ ئەنجامێک نەدۆزرایەوە.</string>
+    <string name="results_empty_favorites">هێشتا هیچ دڵخوازێکت دیاری نەکردووە.</string>
+    <string name="show_on_calendar">نیشاندان لە ڕۆژژمێر</string>
 </resources>

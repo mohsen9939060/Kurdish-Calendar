@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 - Search, filters, favorites (step 7)
+- Search screen (magnifier on the home screen): text search over titles, descriptions and years; tolerant of keyboard variants (e/ê, ه/ە, ی/ێ, Arabic-Indic digits).
+- Filters by type (occasion, event, birth, death) and by favorites; result count; "show on calendar" jumps to the next occurrence.
+- Favorites (heart on every entry), stored on the device.
+- The selected day and shown month now live in the app root so search can move the calendar.
+- 11 new unit tests (search, next occurrence, favorites); 56 pure tests total.
+
 ## 0.7.0 - Data expansion (step 6b)
 - 4 entries added and checked against Wikipedia "History of the Kurds" (Kurdistan Eyalet 1847, Siabandov 1941, Qamishli 2004, referendum 2017).
 - 8 entries added as medium confidence (Talabani, Ahmet Kaya, Sherko Bekas, Mehmed Uzun, Idris Barzani), shown in the app as not yet re-verified.
