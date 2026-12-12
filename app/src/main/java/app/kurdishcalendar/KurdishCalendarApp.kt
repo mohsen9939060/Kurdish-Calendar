@@ -9,6 +9,7 @@ import app.kurdishcalendar.data.diagnostics.CrashReporter
 import app.kurdishcalendar.data.diagnostics.DiagnosticsRepository
 import app.kurdishcalendar.data.events.EventRepository
 import app.kurdishcalendar.data.settings.SettingsRepository
+import app.kurdishcalendar.data.update.UpdateRepository
 
 /** Application class: owns app-wide singletons (no DI framework needed at this size). */
 class KurdishCalendarApp : Application() {
@@ -16,6 +17,7 @@ class KurdishCalendarApp : Application() {
     val eventRepository: EventRepository by lazy { EventRepository(this) }
     val backupFileRepository: BackupFileRepository by lazy { BackupFileRepository(this) }
     val diagnosticsRepository: DiagnosticsRepository by lazy { DiagnosticsRepository(this) }
+    val updateRepository: UpdateRepository by lazy { UpdateRepository() }
 
     override fun onCreate() {
         super.onCreate()

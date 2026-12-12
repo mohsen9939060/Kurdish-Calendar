@@ -14,8 +14,28 @@ android {
         // minSdk 26 = Android 8.0: java.time works without desugaring and adaptive icons are native.
         minSdk = 26
         targetSdk = 35
-        versionCode = 11
-        versionName = "0.10.0"
+        versionCode = 12
+        versionName = "0.11.0"
+
+        // "owner/name" of the GitHub repository, passed by CI (-PgithubRepo=...). Empty for local builds,
+        // which disables the "check for updates" button.
+        val githubRepo = (project.findProperty("githubRepo") as String?).orEmpty()
+        buildConfigField("String", "GITHUB_REPO", "\"$githubRepo\"")
+    }
+
+    // Release signing uses environment variables that only the release workflow sets (from GitHub Secrets).
+    // Without them the release build stays unsigned and no secret is ever needed for normal builds.
+    signingConfigs {
+        val keystorePath = System.getenv("KEYSTORE_PATH")
+        if (!keystorePath.isNullOrBlank()) {
+            create("release") {
+                storeFile = file(keystorePath)
+                storeType = "pkcs12"
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
     }
 
     // One APK per ABI plus a universal APK (the app has no native code, so sizes are similar).
@@ -31,6 +51,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

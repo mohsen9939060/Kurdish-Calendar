@@ -24,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -41,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -51,15 +53,18 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import app.kurdishcalendar.BuildConfig
 import app.kurdishcalendar.R
 import app.kurdishcalendar.core.format.formatNumber
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
 import app.kurdishcalendar.core.settings.WeekStart
+import app.kurdishcalendar.core.update.UpdateProblem
 import app.kurdishcalendar.ui.backup.BackupAction
 import app.kurdishcalendar.ui.backup.BackupProblem
 import app.kurdishcalendar.ui.backup.BackupState
+import app.kurdishcalendar.ui.update.UpdateState
 import app.kurdishcalendar.ui.theme.ThemePalette
 import app.kurdishcalendar.ui.theme.paletteFor
 
@@ -92,6 +97,9 @@ fun SettingsScreen(
     onRestoreConfirmed: () -> Unit,
     onDismissBackupMessage: () -> Unit,
     onOpenDiagnostics: () -> Unit,
+    updatesAvailable: Boolean,
+    updateState: UpdateState,
+    onCheckUpdate: () -> Unit,
     onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -155,6 +163,11 @@ fun SettingsScreen(
                 onExport = onExportBackup,
                 onRestoreConfirmed = onRestoreConfirmed,
                 onDismissMessage = onDismissBackupMessage,
+            )
+            UpdateSection(
+                enabled = updatesAvailable,
+                state = updateState,
+                onCheck = onCheckUpdate,
             )
             SectionTitle(R.string.diagnostics_title)
             OutlinedButton(
@@ -346,6 +359,68 @@ private fun BackupSection(
                     Text(stringResource(R.string.backup_cancel))
                 }
             },
+        )
+    }
+}
+
+/** App version and the manual "check for updates" button (only when this build knows its GitHub repository). */
+@Composable
+private fun UpdateSection(enabled: Boolean, state: UpdateState, onCheck: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    SectionTitle(R.string.update_title)
+    Text(
+        text = stringResource(R.string.update_current_version, BuildConfig.VERSION_NAME),
+        style = MaterialTheme.typography.bodyLarge,
+    )
+    if (!enabled) return
+
+    Text(
+        text = stringResource(R.string.update_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 4.dp),
+    )
+    OutlinedButton(
+        onClick = onCheck,
+        enabled = state != UpdateState.Checking,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 12.dp),
+    ) { Text(stringResource(R.string.update_check)) }
+
+    val statusModifier = Modifier.padding(top = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }
+    when (state) {
+        UpdateState.Idle -> Unit
+        UpdateState.Checking -> Row(statusModifier, verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyMedium)
+        }
+        is UpdateState.UpToDate -> Text(
+            text = stringResource(R.string.update_up_to_date),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = statusModifier,
+        )
+        is UpdateState.Available -> Column(statusModifier) {
+            Text(
+                text = stringResource(R.string.update_available, state.version),
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            Button(
+                onClick = { uriHandler.openUri(state.url) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 8.dp),
+            ) { Text(stringResource(R.string.update_open)) }
+        }
+        is UpdateState.Failure -> Text(
+            text = stringResource(
+                when (state.problem) {
+                    UpdateProblem.NETWORK -> R.string.update_error_network
+                    UpdateProblem.NO_RELEASE -> R.string.update_error_no_release
+                    UpdateProblem.RATE_LIMIT -> R.string.update_error_rate_limit
+                    UpdateProblem.BAD_RESPONSE -> R.string.update_error_bad_response
+                },
+            ),
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = statusModifier,
         )
     }
 }

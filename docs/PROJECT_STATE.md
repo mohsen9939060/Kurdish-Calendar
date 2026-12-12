@@ -3,7 +3,7 @@
 ## 1. خلاصه
 - اپ اندروید تقویم کوردی: مناسبت‌ها، رویدادهای تاریخی، تولد/درگذشت چهره‌های کورد؛ میلادی و قمری به‌عنوان ویژگی جانبی.
 - کاملاً آفلاین. زبان‌ها: سۆرانی (ckb, RTL) و کورمانجی (kmr, LTR).
-- نسخه فعلی: **0.10.0** (مرحله ۹) — تاریخ: 2026-12-09
+- نسخه فعلی: **0.11.0** (مرحله ۱۰) — تاریخ: 2026-12-09
 
 ## 2. پلتفرم، زبان، فناوری، ترجیحات
 - Android فقط. Kotlin + Jetpack Compose + Material3. minSdk 26، target/compile 35.
@@ -35,6 +35,8 @@
 - جستجو: core/events/EventSearch.kt (نرمال‌سازی حروف کوردی/عربی/لاتین و ارقام، همه‌ی کلمات باید پیدا شوند)، EventDates.nextOccurrence برای «نمایش در تقویم». علاقه‌مندی‌ها: مجموعه‌ی idها در DataStore (favorite_events)، فقط روی دستگاه؛ Backup (مرحله ۸) باید شامل آن شود.
 - Backup: فایل JSON (format=kurdish-calendar-backup، schemaVersion=1) با settings{language,theme,hijriOffset,weekStart,favorites}. فقط از Storage Access Framework (CreateDocument/OpenDocument) استفاده می‌شود: بدون مجوز. Restore همه‌یا‌هیچ و در یک تراکنش DataStore (SettingsRepository.restore). منطق در core/backup/BackupCodec.kt (خالص، تست‌شده). launcherها در AppRoot و بیرون از ProvideAppLanguage ثبت می‌شوند چون به Activity واقعی نیاز دارند. BuildConfig.VERSION_NAME داخل فایل نوشته می‌شود.
 - عیب‌یابی: core/diagnostics/AppLog.kt (حلقه‌ی ۲۰۰ خطی در حافظه، thread-safe، sink برای Logcat) و ReportBuilder.kt (متن گزارش انگلیسی، سقف ۳۰ هزار نویسه، قدیمی‌ترین خط‌ها حذف می‌شوند؛ علاقه‌مندی‌ها فقط شمارش می‌شوند). CrashReporter روی UncaughtExceptionHandler می‌نشیند، متن را در filesDir/last_crash.txt می‌نویسد و به handler قبلی می‌سپارد. هیچ داده‌ای ارسال نمی‌شود؛ کاربر خودش کپی می‌کند.
+- انتشار: workflow جدا (release.yml) با trigger روی tag شبیه v0.11.0. قبل از build بررسی می‌کند tag = versionName و بخش CHANGELOG موجود باشد و ۴ Secret وجود داشته باشد (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD). keystore به‌صورت PKCS12 در RUNNER_TEMP باز می‌شود؛ build.gradle.kts فقط اگر KEYSTORE_PATH تنظیم باشد signingConfig می‌سازد، پس build عادی بدون Secret کار می‌کند. R8/minify عمداً خاموش است (ریسک بدون تست). امضا با apksigner verify بررسی می‌شود. خروجی: APK هر ABI + universal + SHA256SUMS.txt.
+- بررسی به‌روزرسانی: فقط با لمس دکمه، یک GET به api.github.com/repos/<owner/name>/releases/latest؛ مقدار GITHUB_REPO از -PgithubRepo (CI) می‌آید و در build محلی خالی است (دکمه مخفی). لینک نتیجه باید با https://github.com/<repo>/ شروع شود. نصب خودکار نداریم. تنها دسترسی شبکه‌ی برنامه است (مجوز INTERNET).
 - وضعیت روز انتخابی و ماه نمایش‌داده‌شده در AppRoot نگهداری می‌شود (برای حرکت دادن تقویم از جستجو).
 - نمای ماه: منطق خالص در core/date/MonthGrid.kt (KurdishMonth، MonthGrid)؛ هفته از شنبه شروع می‌شود (ثابت فعلاً)؛ جمعه با رنگ secondary؛ دامنه‌ی ناوبری سال‌های کوردی ۲۶۰۰..۲۸۰۰ (میلادی ۱۹۰۰..۲۱۰۰). امروز = پر، روز انتخاب‌شده = قاب (فقط به رنگ وابسته نیست).
 - ناوبری ساده با state (Home/Settings) بدون کتابخانه‌ی navigation.
@@ -71,6 +73,9 @@
 - .../core/diagnostics/AppLog.kt, ReportBuilder.kt — لاگ و گزارش
 - .../data/diagnostics/DiagnosticsRepository.kt, CrashReporter.kt — ذخیره‌ی crash
 - .../ui/diagnostics/DiagnosticsViewModel.kt, DiagnosticsScreen.kt — صفحه‌ی گزارش
+- .../core/update/SemVer.kt, UpdateCheck.kt — مقایسه‌ی نسخه و اعتبارسنجی پاسخ GitHub
+- .../data/update/UpdateRepository.kt, ui/update/UpdateViewModel.kt — درخواست دستی
+- .github/workflows/release.yml — ریلیز امضاشده
 - .../core/events/EventSearch.kt, EventDates.kt — جستجو و تاریخ بعدی
 - app/src/main/assets/events/events.json — داده
 - .../ui/calendar/MonthView.kt — هدر، ردیف روزهای هفته، گرید، نقطه‌ی رویداد، swipe
@@ -90,14 +95,14 @@
 - ✅ 7 جستجو و فیلتر + علاقه‌مندی‌ها
 - ✅ 8 Backup/Restore
 - ✅ 9 عیب‌یابی (گزارش قابل کپی)
-- ⏳ 10 انتشار (امضا، Release)
+- ✅ 10 انتشار (کد و workflow آماده؛ نیاز به keystore و Secrets از طرف کاربر)
 - ⏳ 11 پرداخت نهایی v1.0.0
 
 ## 6. باگ‌ها و بدهی‌های شناخته‌شده
 - کد در محیط من کامپایل نشده؛ اولین build در Actions تست واقعی است.
 - ‎«2 صفر» در پیام کاربر را به‌صورت «اصلاح ±۲ روز با پیش‌فرض ۰» تفسیر کردم؛ اگر منظور چیز دیگری بود بگویید.
 - تاریخ قمری محاسباتی است و ممکن است ۱ تا ۲ روز با رؤیت محلی فرق کند.
-- DiagnosticsScreen/CrashReporter/BackupSection/launcherها/SearchScreen/EventCard/AppRoot/MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۷۴ تست) با Kotlin واقعی اجرا شد.
+- UpdateSection/UpdateRepository/release.yml (اجرا نشده)/DiagnosticsScreen/CrashReporter/BackupSection/launcherها/SearchScreen/EventCard/AppRoot/MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۸۳ تست) با Kotlin واقعی اجرا شد.
 - «۲ ۰» پیام قبلی کاربر را «اصلاح قمری ±۲ با پیش‌فرض ۰» تفسیر کرده‌ام (تأیید ضمنی).
 - Moon icon و TodayCard فقط ذهنی بازبینی شده‌اند (Compose در محیط من کامپایل نمی‌شود)؛ منطق تاریخ با Kotlin واقعی اجرا و با کتابخانه‌های مستقل Python مقایسه شده است.
 - متن‌های سۆرانی/کورمانجی رابط را من نوشته‌ام؛ نیاز به بازبینی گویشور بومی دارد.
@@ -111,16 +116,19 @@
 - ✅ شروع هفته و swipe اضافه شد.
 - ❓ ۲۰ مورد medium (بیشترشان در انتظار راستی‌آزمایی؛ ۸ مورد جدید: jalal_talabani_birth/death, ahmed_kaya_birth/death, sherko_bekas_birth/death, mehmed_uzun_death, idris_barzani_death). ۱۲ مورد قبلی: march_manifesto_1970, sardasht_chemical_attack, uprising_1991, yilmaz_guney_birth/death, celadet_bedirxan_death (ویکی‌پدیا ۱۵ ژوئیه ۱۹۵۱؛ منبع دوم لازم), cigerxwin_death, abdulla_goran_death, sheikh_said_execution, seyid_riza_execution, leyla_qasim_execution, jina_amini_death.
 - ❓ متن کورمانجی رویدادها هنوز نیست (fallback به سۆرانی). کی ترجمه شود؟ (پیشنهاد: بعد از مرحله ۶)
-- ❓ نتیجه build نسخه 0.10.0 (و مراحل قبل؛ هنوز هیچ build واقعی را گزارش نکرده‌اید) و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
+- ✅ کاربر: build تا نسخه 0.10.0 سبز است.
+- ⏸ کاربر باید keystore بسازد و ۴ Secret را در GitHub بگذارد (Manual بخش «انتشار»)، سپس tag v0.11.0 را push کند.
+- ❓ نتیجه build نسخه 0.11.0 و اولین ریلیز (و مراحل قبل؛ هنوز هیچ build واقعی را گزارش نکرده‌اید) و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
 - ✅ پاسخ داده شد: نوروز ۲۱ مارس به‌عنوان رویداد ثابت (مرحله ۵)، تنظیم اصلاح قمری اضافه شد.
 - ⏸ نمونه Manual.html (اختیاری).
 - ⏸ در مرحله ۱۰: keystore و GitHub Secrets.
 - ⚠️ هنوز هیچ نتیجه‌ی build واقعی از مرحله ۱ تا ۸ گزارش نشده؛ بزرگ‌ترین ریسک پروژه همین است.
 
 ## 8. قدم بعدی
-> «ok مرحله ۱۰» — انتشار: keystore و GitHub Secrets، workflow ریلیز با SemVer و GitHub Releases، امضای APK، و بررسی به‌روزرسانی داخل برنامه (اختیاری، فقط باز کردن صفحه‌ی Release). ⚠️ این مرحله .github/workflows را تغییر می‌دهد و به کارهایی از سمت شما نیاز دارد (ساخت keystore).
+> «ok مرحله ۱۱» — پرداخت نهایی: ممیزی دسترس‌پذیری، تکمیل Manual، CHANGELOG و انتشار v1.0.0 (بعد از ریلیز آزمایشی موفق).
 
 ## 9. CHANGELOG کوتاه
+- 0.11.0: ریلیز امضاشده، بررسی به‌روزرسانی.
 - 0.10.0: گزارش خطا و ذخیره‌ی crash.
 - 0.9.0: Backup/Restore.
 - 0.8.0: جستجو، فیلتر، علاقه‌مندی.

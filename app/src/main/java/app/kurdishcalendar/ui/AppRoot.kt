@@ -35,6 +35,7 @@ import app.kurdishcalendar.ui.settings.SettingsScreen
 import app.kurdishcalendar.ui.settings.SettingsViewModel
 import app.kurdishcalendar.ui.theme.KurdishCalendarTheme
 import app.kurdishcalendar.ui.theme.paletteFor
+import app.kurdishcalendar.ui.update.UpdateViewModel
 import java.time.LocalDate
 
 private enum class Screen { HOME, SETTINGS, SEARCH, DIAGNOSTICS }
@@ -51,6 +52,8 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     val eventsViewModel: EventsViewModel = viewModel(factory = EventsViewModel.Factory)
     val backupViewModel: BackupViewModel = viewModel(factory = BackupViewModel.Factory)
     val backupState by backupViewModel.state.collectAsStateWithLifecycle()
+    val updateViewModel: UpdateViewModel = viewModel(factory = UpdateViewModel.Factory)
+    val updateState by updateViewModel.state.collectAsStateWithLifecycle()
     val diagnosticsViewModel: DiagnosticsViewModel = viewModel(factory = DiagnosticsViewModel.Factory)
     val lastCrash by diagnosticsViewModel.lastCrash.collectAsStateWithLifecycle()
     val eventsState by eventsViewModel.state.collectAsStateWithLifecycle()
@@ -140,6 +143,9 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             onRestoreConfirmed = { restoreLauncher.launch(arrayOf("*/*")) },
                             onDismissBackupMessage = backupViewModel::dismiss,
                             onOpenDiagnostics = { screen = Screen.DIAGNOSTICS },
+                            updatesAvailable = updateViewModel.isAvailable,
+                            updateState = updateState,
+                            onCheckUpdate = updateViewModel::check,
                             onBack = { screen = Screen.HOME },
                         )
                     }

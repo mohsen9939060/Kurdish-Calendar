@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0 - Release pipeline (step 10)
+- New workflow `release.yml`: pushing a tag like `v0.11.0` builds signed APKs (one per ABI plus universal), verifies their signatures, writes SHA256SUMS and creates a GitHub Release with the changelog section as notes.
+- Signing uses only GitHub Secrets (keystore as base64); normal builds need no secret and stay unsigned/debug.
+- Settings: app version and a manual "check for updates" button (one request to api.github.com, only when tapped; opens the release page, never installs by itself). Adds the INTERNET permission for this single purpose.
+- SemVer comparison and release-answer validation (links must stay on this repository) with 9 new tests (83 pure tests total).
+- `build.yml` passes the repository name so Actions builds know where to look for updates.
+
 ## 0.10.0 - Error report (step 9)
 - Settings > Error report: a plain-text report (app version, device, settings summary, events status, last crash, recent log) with a one-tap copy button, refresh and clear.
 - In-memory log of the last 200 technical lines (events loading, skipped data entries, failed saves, backup problems); mirrored to Logcat.

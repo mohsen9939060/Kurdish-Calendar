@@ -39,10 +39,10 @@ jobs:
           gradle-version: 8.10.2
 
       - name: Unit tests
-        run: gradle testDebugUnitTest --no-daemon --stacktrace
+        run: gradle testDebugUnitTest --no-daemon --stacktrace -PgithubRepo=${{ github.repository }}
 
       - name: Build debug APKs
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: gradle assembleDebug --no-daemon --stacktrace -PgithubRepo=${{ github.repository }}
 
       - name: Upload test report
         if: always()

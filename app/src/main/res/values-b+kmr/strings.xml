@@ -152,4 +152,15 @@
     <string name="diagnostics_copied">Rapor hat kopîkirin.</string>
     <string name="diagnostics_refresh">Nû bike</string>
     <string name="diagnostics_clear">Logê jê bibe</string>
+    <string name="update_title">Guherto û nûkirin</string>
+    <string name="update_current_version">Guhertoya heyî: %1$s</string>
+    <string name="update_hint">Ev bişkok tenê dema tu li wê dixî yek daxwazê ji GitHub re dişîne. Sepan bi gelemperî bi temamî bê înternet dixebite û bi xwe tu tiştî naşîne.</string>
+    <string name="update_check">Li guhertoya nû bigere</string>
+    <string name="update_up_to_date">Guhertoya te ya herî nû ye.</string>
+    <string name="update_available">Guhertoya %1$s amade ye.</string>
+    <string name="update_open">Rûpela daxistinê veke</string>
+    <string name="update_error_network">Girêdana înternetê pêk nehat.</string>
+    <string name="update_error_no_release">Hê tu guherto nehatiye weşandin.</string>
+    <string name="update_error_rate_limit">GitHub niha destûrê nade; paşê dîsa biceribîne.</string>
+    <string name="update_error_bad_response">Bersiva GitHub nehat famkirin.</string>
 </resources>

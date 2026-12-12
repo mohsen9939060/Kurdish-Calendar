@@ -152,4 +152,15 @@
     <string name="diagnostics_copied">ڕاپۆرت کۆپی کرا.</string>
     <string name="diagnostics_refresh">نوێکردنەوە</string>
     <string name="diagnostics_clear">سڕینەوەی لۆگ</string>
+    <string name="update_title">وەشان و نوێکردنەوە</string>
+    <string name="update_current_version">وەشانی ئێستا: %1$s</string>
+    <string name="update_hint">ئەم دوگمەیە تەنها کاتێک کە دەیکەیتەوە یەک داواکاری بۆ GitHub دەنێرێت. ئەپەکە لە کاتی ئاسایی بە تەواوی بێ ئینتەرنێت کار دەکات و خۆکارانە هیچ نانێرێت.</string>
+    <string name="update_check">گەڕان بەدوای وەشانی نوێ</string>
+    <string name="update_up_to_date">وەشانی نوێت هەیە؛ هیچ نوێکردنەوەیەک نییە.</string>
+    <string name="update_available">وەشانی %1$s ئامادەیە.</string>
+    <string name="update_open">کردنەوەی پەڕەی داگرتن</string>
+    <string name="update_error_network">پەیوەندی بە ئینتەرنێتەوە سەرکەوتوو نەبوو.</string>
+    <string name="update_error_no_release">هێشتا هیچ وەشانێک بڵاو نەکراوەتەوە.</string>
+    <string name="update_error_rate_limit">GitHub ئێستا ڕێگە نادات؛ دواتر هەوڵ بدەرەوە.</string>
+    <string name="update_error_bad_response">وەڵامی GitHub تێنەگەیشتم.</string>
 </resources>
