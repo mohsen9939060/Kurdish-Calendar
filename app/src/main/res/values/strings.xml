@@ -129,4 +129,19 @@
     <string name="results_empty">هیچ ئەنجامێک نەدۆزرایەوە.</string>
     <string name="results_empty_favorites">هێشتا هیچ دڵخوازێکت دیاری نەکردووە.</string>
     <string name="show_on_calendar">نیشاندان لە ڕۆژژمێر</string>
+    <string name="backup_title">پاشەکەوت و گەڕاندنەوە</string>
+    <string name="backup_hint">فایلێکی JSON دروست دەکات کە زمان، ڕووکار، ڕێکخستنەکان و دڵخوازەکانت تێدایە. هیچ زانیارییەک بۆ ئینتەرنێت نانێردرێت.</string>
+    <string name="backup_export">پاشەکەوتکردنی داتا لە فایل</string>
+    <string name="backup_restore">گەڕاندنەوەی داتا لە فایل</string>
+    <string name="backup_export_done">فایلەکە پاشەکەوت کرا.</string>
+    <string name="backup_restore_done">ڕێکخستنەکان گەڕێندرانەوە.</string>
+    <string name="backup_error_io">فایلەکە نەخوێندرایەوە یان نەنووسرا.</string>
+    <string name="backup_error_not_backup">ئەم فایلە پاشەکەوتی ڕۆژژمێر نییە.</string>
+    <string name="backup_error_newer">ئەم پاشەکەوتە لە وەشانێکی نوێتری ئەپەوە دروست کراوە.</string>
+    <string name="backup_error_invalid">ناوەڕۆکی فایلەکە هەڵەیە. هیچ شتێک نەگۆڕدرا.</string>
+    <string name="backup_error_too_large">فایلەکە زۆر گەورەیە.</string>
+    <string name="backup_confirm_title">گەڕاندنەوە</string>
+    <string name="backup_confirm_message">گەڕاندنەوە ڕێکخستنەکان و دڵخوازەکانی ئێستات دەگۆڕێت. بەردەوام بم؟</string>
+    <string name="backup_confirm_yes">بەردەوام بە</string>
+    <string name="backup_cancel">هەڵوەشاندنەوە</string>
 </resources>

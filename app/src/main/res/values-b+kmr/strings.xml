@@ -129,4 +129,19 @@
     <string name="results_empty">Tu encam nehat dîtin.</string>
     <string name="results_empty_favorites">Te hê tu hezkirî nîşan nekiriye.</string>
     <string name="show_on_calendar">Di salnameyê de nîşan bide</string>
+    <string name="backup_title">Yedekkirin û vegerandin</string>
+    <string name="backup_hint">Pelek JSON çêdike ku ziman, tema, mîheng û hezkiriyên te tê de ne. Tu agahî nayê şandin înternetê.</string>
+    <string name="backup_export">Daneyan di pelekê de tomar bike</string>
+    <string name="backup_restore">Daneyan ji pelekê vegerîne</string>
+    <string name="backup_export_done">Pel hat tomarkirin.</string>
+    <string name="backup_restore_done">Mîheng hatin vegerandin.</string>
+    <string name="backup_error_io">Pel nehat xwendin an nivîsandin.</string>
+    <string name="backup_error_not_backup">Ev pel ne yedeka salnameyê ye.</string>
+    <string name="backup_error_newer">Ev yedek ji guhertoyeke nûtir a sepanê hatiye çêkirin.</string>
+    <string name="backup_error_invalid">Naveroka pelê şaş e. Tu tişt nehat guhertin.</string>
+    <string name="backup_error_too_large">Pel pir mezin e.</string>
+    <string name="backup_confirm_title">Vegerandin</string>
+    <string name="backup_confirm_message">Vegerandin mîheng û hezkiriyên heyî diguhere. Berdewam bikim?</string>
+    <string name="backup_confirm_yes">Berdewam bike</string>
+    <string name="backup_cancel">Betal bike</string>
 </resources>

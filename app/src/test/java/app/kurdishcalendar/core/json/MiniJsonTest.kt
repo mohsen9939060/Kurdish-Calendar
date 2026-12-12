@@ -57,3 +57,40 @@ class MiniJsonTest {
         rejects("[".repeat(100))
     }
 }
+
+class MiniJsonWriterTest {
+    @Test
+    fun stringifyRoundTripsThroughParse() {
+        val value = linkedMapOf<String, Any?>(
+            "text" to "line1\nline2\t\"quoted\" \\ back \u0001 control",
+            "kurdish" to "نەورۆز ڕۆژ",
+            "numbers" to listOf(1, -2L, 3.5),
+            "flags" to listOf(true, false, null),
+            "empty" to emptyList<Any?>(),
+            "nested" to linkedMapOf<String, Any?>("a" to emptyMap<String, Any?>()),
+        )
+        val parsed = MiniJson.parse(MiniJson.stringify(value)) as Map<*, *>
+        assertEquals(value["text"], parsed["text"])
+        assertEquals(value["kurdish"], parsed["kurdish"])
+        assertEquals(listOf(1L, -2L, 3.5), parsed["numbers"])
+        assertEquals(listOf(true, false, null), parsed["flags"])
+        assertEquals(emptyList<Any?>(), parsed["empty"])
+        assertEquals(mapOf("a" to emptyMap<String, Any?>()), parsed["nested"])
+    }
+
+    @Test
+    fun stringifyRejectsUnsupportedValues() {
+        try {
+            MiniJson.stringify(Any())
+            fail("unsupported type")
+        } catch (expected: IllegalArgumentException) {
+            // expected
+        }
+        try {
+            MiniJson.stringify(Double.NaN)
+            fail("NaN")
+        } catch (expected: IllegalArgumentException) {
+            // expected
+        }
+    }
+}

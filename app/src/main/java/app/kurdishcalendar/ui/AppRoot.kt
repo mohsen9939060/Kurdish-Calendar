@@ -1,6 +1,8 @@
 package app.kurdishcalendar.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.CircularProgressIndicator
@@ -22,6 +24,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.kurdishcalendar.R
 import app.kurdishcalendar.core.date.KurdishMonth
 import app.kurdishcalendar.core.settings.AppSettings
+import app.kurdishcalendar.ui.backup.BackupViewModel
 import app.kurdishcalendar.ui.events.EventsViewModel
 import app.kurdishcalendar.ui.home.HomeScreen
 import app.kurdishcalendar.ui.i18n.ProvideAppLanguage
@@ -44,12 +47,23 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     val loaded by viewModel.settings.collectAsStateWithLifecycle()
     val saveFailed by viewModel.saveFailed.collectAsStateWithLifecycle()
     val eventsViewModel: EventsViewModel = viewModel(factory = EventsViewModel.Factory)
+    val backupViewModel: BackupViewModel = viewModel(factory = BackupViewModel.Factory)
+    val backupState by backupViewModel.state.collectAsStateWithLifecycle()
     val eventsState by eventsViewModel.state.collectAsStateWithLifecycle()
 
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     // Calendar position lives here so the search screen can move it. Plain Long/Int: saved across rotation.
     var selectedEpoch by rememberSaveable { mutableStateOf(LocalDate.now().toEpochDay()) }
     var shownIndex by rememberSaveable { mutableStateOf(KurdishMonth.containing(LocalDate.now()).index) }
+
+    // File pickers are registered here, outside the localized context: they need the real activity.
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+        val settings = loaded
+        if (uri != null && settings != null) backupViewModel.exportTo(uri, settings)
+    }
+    val restoreLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) backupViewModel.restoreFrom(uri)
+    }
 
     // While loading, use defaults so the first frame already has valid colors and strings.
     val current = loaded ?: AppSettings.Default
@@ -108,6 +122,10 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             onSelectTheme = viewModel::selectTheme,
                             onSelectWeekStart = viewModel::selectWeekStart,
                             onSelectHijriOffset = viewModel::selectHijriOffset,
+                            backupState = backupState,
+                            onExportBackup = { exportLauncher.launch("kurdish-calendar-backup-${LocalDate.now()}.json") },
+                            onRestoreConfirmed = { restoreLauncher.launch(arrayOf("*/*")) },
+                            onDismissBackupMessage = backupViewModel::dismiss,
                             onBack = { screen = Screen.HOME },
                         )
                     }

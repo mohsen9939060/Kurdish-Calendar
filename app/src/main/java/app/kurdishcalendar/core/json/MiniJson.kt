@@ -21,6 +21,89 @@ object MiniJson {
         return value
     }
 
+    /**
+     * Writes [value] as indented JSON. Supports null, String, Boolean, Int, Long, finite Double,
+     * `Map<String, *>` and `Collection`. Other types throw [IllegalArgumentException].
+     */
+    fun stringify(value: Any?): String {
+        val sb = StringBuilder()
+        write(value, sb, 0)
+        sb.append('\n')
+        return sb.toString()
+    }
+
+    private fun indent(sb: StringBuilder, level: Int) {
+        repeat(level) { sb.append("  ") }
+    }
+
+    private fun write(value: Any?, sb: StringBuilder, level: Int) {
+        when (value) {
+            null -> sb.append("null")
+            is String -> quote(value, sb)
+            is Boolean, is Int, is Long -> sb.append(value.toString())
+            is Double -> {
+                require(value.isFinite()) { "JSON cannot hold $value" }
+                sb.append(value.toString())
+            }
+            is Map<*, *> -> {
+                if (value.isEmpty()) {
+                    sb.append("{}")
+                    return
+                }
+                sb.append("{\n")
+                var first = true
+                for ((key, item) in value) {
+                    require(key is String) { "JSON keys must be strings" }
+                    if (!first) sb.append(",\n")
+                    first = false
+                    indent(sb, level + 1)
+                    quote(key, sb)
+                    sb.append(": ")
+                    write(item, sb, level + 1)
+                }
+                sb.append('\n')
+                indent(sb, level)
+                sb.append('}')
+            }
+            is Collection<*> -> {
+                if (value.isEmpty()) {
+                    sb.append("[]")
+                    return
+                }
+                sb.append("[\n")
+                var first = true
+                for (item in value) {
+                    if (!first) sb.append(",\n")
+                    first = false
+                    indent(sb, level + 1)
+                    write(item, sb, level + 1)
+                }
+                sb.append('\n')
+                indent(sb, level)
+                sb.append(']')
+            }
+            else -> throw IllegalArgumentException("Unsupported JSON type: ${value::class}")
+        }
+    }
+
+    private fun quote(text: String, sb: StringBuilder) {
+        sb.append('"')
+        for (c in text) {
+            when {
+                c == '"' -> sb.append("\\\"")
+                c == '\\' -> sb.append("\\\\")
+                c == '\n' -> sb.append("\\n")
+                c == '\r' -> sb.append("\\r")
+                c == '\t' -> sb.append("\\t")
+                c == '\b' -> sb.append("\\b")
+                c == '\u000C' -> sb.append("\\f")
+                c < ' ' -> sb.append("\\u").append(c.code.toString(16).padStart(4, '0'))
+                else -> sb.append(c)
+            }
+        }
+        sb.append('"')
+    }
+
     private class Parser(private val s: String) {
         private var i = 0
 

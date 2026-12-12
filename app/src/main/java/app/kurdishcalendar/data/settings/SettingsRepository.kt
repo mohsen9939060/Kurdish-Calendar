@@ -52,6 +52,17 @@ class SettingsRepository(context: Context) {
         store.edit { it[Keys.language] = language.tag }
     }
 
+    /** Replaces every stored setting in one atomic write (used by restore). Throws [IOException] if it fails. */
+    suspend fun restore(settings: AppSettings) {
+        store.edit { prefs ->
+            prefs[Keys.language] = settings.language.tag
+            prefs[Keys.theme] = settings.theme.id
+            prefs[Keys.hijriOffset] = AppSettings.clampHijriOffset(settings.hijriOffset)
+            prefs[Keys.weekStart] = settings.weekStart.id
+            prefs[Keys.favorites] = settings.favorites
+        }
+    }
+
     /** Adds or removes an event from the favorites. Throws [IOException] if the write fails. */
     suspend fun toggleFavorite(eventId: String) {
         store.edit { prefs ->

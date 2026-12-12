@@ -23,13 +23,21 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -49,6 +57,9 @@ import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
 import app.kurdishcalendar.core.settings.WeekStart
+import app.kurdishcalendar.ui.backup.BackupAction
+import app.kurdishcalendar.ui.backup.BackupProblem
+import app.kurdishcalendar.ui.backup.BackupState
 import app.kurdishcalendar.ui.theme.ThemePalette
 import app.kurdishcalendar.ui.theme.paletteFor
 
@@ -76,6 +87,10 @@ fun SettingsScreen(
     onSelectTheme: (AppTheme) -> Unit,
     onSelectWeekStart: (WeekStart) -> Unit,
     onSelectHijriOffset: (Int) -> Unit,
+    backupState: BackupState,
+    onExportBackup: () -> Unit,
+    onRestoreConfirmed: () -> Unit,
+    onDismissBackupMessage: () -> Unit,
     onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -133,6 +148,12 @@ fun SettingsScreen(
                 offset = settings.hijriOffset,
                 language = settings.language,
                 onChange = onSelectHijriOffset,
+            )
+            BackupSection(
+                state = backupState,
+                onExport = onExportBackup,
+                onRestoreConfirmed = onRestoreConfirmed,
+                onDismissMessage = onDismissBackupMessage,
             )
             Spacer(Modifier.size(24.dp))
         }
@@ -237,5 +258,88 @@ private fun HijriOffsetSection(offset: Int, language: AppLanguage, onChange: (In
             modifier = Modifier.size(width = 56.dp, height = 48.dp).semantics { contentDescription = increaseText },
             contentPadding = PaddingValues(0.dp),
         ) { Text("+") }
+    }
+}
+
+/** Export and restore buttons with a confirmation before restore and a status message. */
+@Composable
+private fun BackupSection(
+    state: BackupState,
+    onExport: () -> Unit,
+    onRestoreConfirmed: () -> Unit,
+    onDismissMessage: () -> Unit,
+) {
+    var confirming by remember { mutableStateOf(false) }
+    val working = state is BackupState.Working
+
+    // Clear an old status message when the user leaves the screen.
+    DisposableEffect(Unit) { onDispose { onDismissMessage() } }
+
+    SectionTitle(R.string.backup_title)
+    Text(
+        text = stringResource(R.string.backup_hint),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    OutlinedButton(
+        onClick = onExport,
+        enabled = !working,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 12.dp),
+    ) { Text(stringResource(R.string.backup_export)) }
+    OutlinedButton(
+        onClick = { confirming = true },
+        enabled = !working,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(top = 8.dp),
+    ) { Text(stringResource(R.string.backup_restore)) }
+
+    val statusModifier = Modifier.padding(top = 12.dp).semantics { liveRegion = LiveRegionMode.Polite }
+    when (state) {
+        BackupState.Idle -> Unit
+        BackupState.Working -> Row(statusModifier, verticalAlignment = Alignment.CenterVertically) {
+            CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
+            Spacer(Modifier.width(12.dp))
+            Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyMedium)
+        }
+        is BackupState.Success -> Text(
+            text = stringResource(if (state.action == BackupAction.EXPORT) R.string.backup_export_done else R.string.backup_restore_done),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = statusModifier,
+        )
+        is BackupState.Failure -> Text(
+            text = stringResource(
+                when (state.problem) {
+                    BackupProblem.IO -> R.string.backup_error_io
+                    BackupProblem.NOT_A_BACKUP -> R.string.backup_error_not_backup
+                    BackupProblem.NEWER_VERSION -> R.string.backup_error_newer
+                    BackupProblem.INVALID_CONTENT -> R.string.backup_error_invalid
+                    BackupProblem.TOO_LARGE -> R.string.backup_error_too_large
+                },
+            ),
+            color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = statusModifier,
+        )
+    }
+
+    if (confirming) {
+        AlertDialog(
+            onDismissRequest = { confirming = false },
+            title = { Text(stringResource(R.string.backup_confirm_title)) },
+            text = { Text(stringResource(R.string.backup_confirm_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirming = false
+                        onRestoreConfirmed()
+                    },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.backup_confirm_yes)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { confirming = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.backup_cancel))
+                }
+            },
+        )
     }
 }

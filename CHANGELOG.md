@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.0 - Backup and restore (step 8)
+- Settings: "save data to file" and "restore data from file" (language, theme, week start, Hijri adjustment, favorites) as one JSON file, through the system file picker (no storage permission).
+- Restore is all-or-nothing: the whole file is validated first; a confirmation asks before replacing current data; clear messages for wrong, damaged, too large or newer files.
+- JSON writer added to the small pure-Kotlin JSON helper; backup codec with 11 tests (67 pure tests total).
+
 ## 0.8.0 - Search, filters, favorites (step 7)
 - Search screen (magnifier on the home screen): text search over titles, descriptions and years; tolerant of keyboard variants (e/ê, ه/ە, ی/ێ, Arabic-Indic digits).
 - Filters by type (occasion, event, birth, death) and by favorites; result count; "show on calendar" jumps to the next occurrence.
