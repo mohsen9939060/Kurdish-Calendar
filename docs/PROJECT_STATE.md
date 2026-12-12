@@ -3,7 +3,7 @@
 ## 1. خلاصه
 - اپ اندروید تقویم کوردی: مناسبت‌ها، رویدادهای تاریخی، تولد/درگذشت چهره‌های کورد؛ میلادی و قمری به‌عنوان ویژگی جانبی.
 - کاملاً آفلاین. زبان‌ها: سۆرانی (ckb, RTL) و کورمانجی (kmr, LTR).
-- نسخه فعلی: **0.9.0** (مرحله ۸) — تاریخ: 2026-12-09
+- نسخه فعلی: **0.10.0** (مرحله ۹) — تاریخ: 2026-12-09
 
 ## 2. پلتفرم، زبان، فناوری، ترجیحات
 - Android فقط. Kotlin + Jetpack Compose + Material3. minSdk 26، target/compile 35.
@@ -34,6 +34,7 @@
 - شروع هفته تنظیم‌پذیر (شنبه/یکشنبه/دوشنبه، پیش‌فرض شنبه)؛ کشیدن انگشت روی گرید ماه را عوض می‌کند (در RTL جهت‌ها معکوس).
 - جستجو: core/events/EventSearch.kt (نرمال‌سازی حروف کوردی/عربی/لاتین و ارقام، همه‌ی کلمات باید پیدا شوند)، EventDates.nextOccurrence برای «نمایش در تقویم». علاقه‌مندی‌ها: مجموعه‌ی idها در DataStore (favorite_events)، فقط روی دستگاه؛ Backup (مرحله ۸) باید شامل آن شود.
 - Backup: فایل JSON (format=kurdish-calendar-backup، schemaVersion=1) با settings{language,theme,hijriOffset,weekStart,favorites}. فقط از Storage Access Framework (CreateDocument/OpenDocument) استفاده می‌شود: بدون مجوز. Restore همه‌یا‌هیچ و در یک تراکنش DataStore (SettingsRepository.restore). منطق در core/backup/BackupCodec.kt (خالص، تست‌شده). launcherها در AppRoot و بیرون از ProvideAppLanguage ثبت می‌شوند چون به Activity واقعی نیاز دارند. BuildConfig.VERSION_NAME داخل فایل نوشته می‌شود.
+- عیب‌یابی: core/diagnostics/AppLog.kt (حلقه‌ی ۲۰۰ خطی در حافظه، thread-safe، sink برای Logcat) و ReportBuilder.kt (متن گزارش انگلیسی، سقف ۳۰ هزار نویسه، قدیمی‌ترین خط‌ها حذف می‌شوند؛ علاقه‌مندی‌ها فقط شمارش می‌شوند). CrashReporter روی UncaughtExceptionHandler می‌نشیند، متن را در filesDir/last_crash.txt می‌نویسد و به handler قبلی می‌سپارد. هیچ داده‌ای ارسال نمی‌شود؛ کاربر خودش کپی می‌کند.
 - وضعیت روز انتخابی و ماه نمایش‌داده‌شده در AppRoot نگهداری می‌شود (برای حرکت دادن تقویم از جستجو).
 - نمای ماه: منطق خالص در core/date/MonthGrid.kt (KurdishMonth، MonthGrid)؛ هفته از شنبه شروع می‌شود (ثابت فعلاً)؛ جمعه با رنگ secondary؛ دامنه‌ی ناوبری سال‌های کوردی ۲۶۰۰..۲۸۰۰ (میلادی ۱۹۰۰..۲۱۰۰). امروز = پر، روز انتخاب‌شده = قاب (فقط به رنگ وابسته نیست).
 - ناوبری ساده با state (Home/Settings) بدون کتابخانه‌ی navigation.
@@ -67,6 +68,9 @@
 - .../core/backup/BackupCodec.kt — قالب و اعتبارسنجی فایل پشتیبان
 - .../data/backup/BackupFileRepository.kt — خواندن/نوشتن فایل (SAF)
 - .../ui/backup/BackupViewModel.kt — وضعیت پشتیبان‌گیری
+- .../core/diagnostics/AppLog.kt, ReportBuilder.kt — لاگ و گزارش
+- .../data/diagnostics/DiagnosticsRepository.kt, CrashReporter.kt — ذخیره‌ی crash
+- .../ui/diagnostics/DiagnosticsViewModel.kt, DiagnosticsScreen.kt — صفحه‌ی گزارش
 - .../core/events/EventSearch.kt, EventDates.kt — جستجو و تاریخ بعدی
 - app/src/main/assets/events/events.json — داده
 - .../ui/calendar/MonthView.kt — هدر، ردیف روزهای هفته، گرید، نقطه‌ی رویداد، swipe
@@ -85,7 +89,7 @@
 - ✅ 6b ۴ رویداد تأییدشده + ۸ مورد medium (کل ۴۹: ۲۹ high، ۲۰ medium)
 - ✅ 7 جستجو و فیلتر + علاقه‌مندی‌ها
 - ✅ 8 Backup/Restore
-- ⏳ 9 عیب‌یابی
+- ✅ 9 عیب‌یابی (گزارش قابل کپی)
 - ⏳ 10 انتشار (امضا، Release)
 - ⏳ 11 پرداخت نهایی v1.0.0
 
@@ -93,7 +97,7 @@
 - کد در محیط من کامپایل نشده؛ اولین build در Actions تست واقعی است.
 - ‎«2 صفر» در پیام کاربر را به‌صورت «اصلاح ±۲ روز با پیش‌فرض ۰» تفسیر کردم؛ اگر منظور چیز دیگری بود بگویید.
 - تاریخ قمری محاسباتی است و ممکن است ۱ تا ۲ روز با رؤیت محلی فرق کند.
-- BackupSection/launcherها/SearchScreen/EventCard/AppRoot/MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۶۷ تست) با Kotlin واقعی اجرا شد.
+- DiagnosticsScreen/CrashReporter/BackupSection/launcherها/SearchScreen/EventCard/AppRoot/MonthView/DayCell/EventsSection/SettingsScreen/HomeScreen فقط ذهنی بازبینی شده‌اند؛ منطق خالص (۷۴ تست) با Kotlin واقعی اجرا شد.
 - «۲ ۰» پیام قبلی کاربر را «اصلاح قمری ±۲ با پیش‌فرض ۰» تفسیر کرده‌ام (تأیید ضمنی).
 - Moon icon و TodayCard فقط ذهنی بازبینی شده‌اند (Compose در محیط من کامپایل نمی‌شود)؛ منطق تاریخ با Kotlin واقعی اجرا و با کتابخانه‌های مستقل Python مقایسه شده است.
 - متن‌های سۆرانی/کورمانجی رابط را من نوشته‌ام؛ نیاز به بازبینی گویشور بومی دارد.
@@ -107,16 +111,17 @@
 - ✅ شروع هفته و swipe اضافه شد.
 - ❓ ۲۰ مورد medium (بیشترشان در انتظار راستی‌آزمایی؛ ۸ مورد جدید: jalal_talabani_birth/death, ahmed_kaya_birth/death, sherko_bekas_birth/death, mehmed_uzun_death, idris_barzani_death). ۱۲ مورد قبلی: march_manifesto_1970, sardasht_chemical_attack, uprising_1991, yilmaz_guney_birth/death, celadet_bedirxan_death (ویکی‌پدیا ۱۵ ژوئیه ۱۹۵۱؛ منبع دوم لازم), cigerxwin_death, abdulla_goran_death, sheikh_said_execution, seyid_riza_execution, leyla_qasim_execution, jina_amini_death.
 - ❓ متن کورمانجی رویدادها هنوز نیست (fallback به سۆرانی). کی ترجمه شود؟ (پیشنهاد: بعد از مرحله ۶)
-- ❓ نتیجه build نسخه 0.9.0 (و مراحل قبل؛ هنوز هیچ build واقعی را گزارش نکرده‌اید) و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
+- ❓ نتیجه build نسخه 0.10.0 (و مراحل قبل؛ هنوز هیچ build واقعی را گزارش نکرده‌اید) و تست دستی روی گوشی (گرید ماه، swipe، نقطه‌ی رویداد، فهرست رویدادهای روز، شروع هفته، TalkBack).
 - ✅ پاسخ داده شد: نوروز ۲۱ مارس به‌عنوان رویداد ثابت (مرحله ۵)، تنظیم اصلاح قمری اضافه شد.
 - ⏸ نمونه Manual.html (اختیاری).
 - ⏸ در مرحله ۱۰: keystore و GitHub Secrets.
 - ⚠️ هنوز هیچ نتیجه‌ی build واقعی از مرحله ۱ تا ۸ گزارش نشده؛ بزرگ‌ترین ریسک پروژه همین است.
 
 ## 8. قدم بعدی
-> «ok مرحله ۹» — عیب‌یابی: لاگ خطا و صفحه‌ی گزارش قابل کپی (شامل نسخه، دستگاه، وضعیت بارگذاری رویدادها و خطاهای اخیر).
+> «ok مرحله ۱۰» — انتشار: keystore و GitHub Secrets، workflow ریلیز با SemVer و GitHub Releases، امضای APK، و بررسی به‌روزرسانی داخل برنامه (اختیاری، فقط باز کردن صفحه‌ی Release). ⚠️ این مرحله .github/workflows را تغییر می‌دهد و به کارهایی از سمت شما نیاز دارد (ساخت keystore).
 
 ## 9. CHANGELOG کوتاه
+- 0.10.0: گزارش خطا و ذخیره‌ی crash.
 - 0.9.0: Backup/Restore.
 - 0.8.0: جستجو، فیلتر، علاقه‌مندی.
 - 0.7.0: ۴ مورد تأییدشده + ۸ مورد medium.

@@ -91,6 +91,7 @@ fun SettingsScreen(
     onExportBackup: () -> Unit,
     onRestoreConfirmed: () -> Unit,
     onDismissBackupMessage: () -> Unit,
+    onOpenDiagnostics: () -> Unit,
     onBack: () -> Unit,
 ) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -155,6 +156,11 @@ fun SettingsScreen(
                 onRestoreConfirmed = onRestoreConfirmed,
                 onDismissMessage = onDismissBackupMessage,
             )
+            SectionTitle(R.string.diagnostics_title)
+            OutlinedButton(
+                onClick = onOpenDiagnostics,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) { Text(stringResource(R.string.diagnostics_open)) }
             Spacer(Modifier.size(24.dp))
         }
     }

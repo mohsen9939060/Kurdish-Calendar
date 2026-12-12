@@ -144,4 +144,12 @@
     <string name="backup_confirm_message">Vegerandin mîheng û hezkiriyên heyî diguhere. Berdewam bikim?</string>
     <string name="backup_confirm_yes">Berdewam bike</string>
     <string name="backup_cancel">Betal bike</string>
+    <string name="diagnostics_title">Raporta çewtiyê</string>
+    <string name="diagnostics_open">Raporta çewtiyê veke</string>
+    <string name="diagnostics_hint">Ger pirsgirêkek çêbû, raporê kopî bike û ji pêşdebir re bişîne. Tenê guhertoya sepanê, cureyê têlefonê, mîheng û logên çewtiyê tê de ne; tu nav an hezkiriyên kesane tê de nînin.</string>
+    <string name="diagnostics_crash_found">Cara dawî sepan bi çewtiyekê hat girtin. Hûrgiliyên wê di raporê de ne.</string>
+    <string name="diagnostics_copy">Raporê kopî bike</string>
+    <string name="diagnostics_copied">Rapor hat kopîkirin.</string>
+    <string name="diagnostics_refresh">Nû bike</string>
+    <string name="diagnostics_clear">Logê jê bibe</string>
 </resources>

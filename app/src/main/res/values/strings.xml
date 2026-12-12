@@ -144,4 +144,12 @@
     <string name="backup_confirm_message">گەڕاندنەوە ڕێکخستنەکان و دڵخوازەکانی ئێستات دەگۆڕێت. بەردەوام بم؟</string>
     <string name="backup_confirm_yes">بەردەوام بە</string>
     <string name="backup_cancel">هەڵوەشاندنەوە</string>
+    <string name="diagnostics_title">ڕاپۆرتی هەڵە</string>
+    <string name="diagnostics_open">کردنەوەی ڕاپۆرتی هەڵە</string>
+    <string name="diagnostics_hint">ئەگەر کێشەیەک دروست بوو، ڕاپۆرتەکە کۆپی بکە و بۆ پەرەپێدەر بنێرە. تەنها وەشان، جۆری مۆبایل، ڕێکخستنەکان و لۆگی هەڵە تێدایە؛ هیچ ناو یان دڵخوازێکی کەسی تێدا نییە.</string>
+    <string name="diagnostics_crash_found">دوایین جار ئەپەکە بە هەڵە داخرا. وردەکارییەکەی لە ڕاپۆرتەکەدا هەیە.</string>
+    <string name="diagnostics_copy">کۆپیکردنی ڕاپۆرت</string>
+    <string name="diagnostics_copied">ڕاپۆرت کۆپی کرا.</string>
+    <string name="diagnostics_refresh">نوێکردنەوە</string>
+    <string name="diagnostics_clear">سڕینەوەی لۆگ</string>
 </resources>

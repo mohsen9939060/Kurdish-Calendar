@@ -14,8 +14,8 @@ android {
         // minSdk 26 = Android 8.0: java.time works without desugaring and adaptive icons are native.
         minSdk = 26
         targetSdk = 35
-        versionCode = 10
-        versionName = "0.9.0"
+        versionCode = 11
+        versionName = "0.10.0"
     }
 
     // One APK per ABI plus a universal APK (the app has no native code, so sizes are similar).

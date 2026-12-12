@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import app.kurdishcalendar.BuildConfig
 import app.kurdishcalendar.KurdishCalendarApp
 import app.kurdishcalendar.core.backup.BackupCodec
+import app.kurdishcalendar.core.diagnostics.AppLog
 import app.kurdishcalendar.core.backup.BackupError
 import app.kurdishcalendar.core.backup.BackupException
 import app.kurdishcalendar.core.settings.AppSettings
@@ -48,8 +49,10 @@ class BackupViewModel(
             _state.value = try {
                 val text = BackupCodec.encode(current, BuildConfig.VERSION_NAME, Instant.now().toString())
                 files.write(uri, text)
+                AppLog.i("Backup", "Export finished")
                 BackupState.Success(BackupAction.EXPORT)
             } catch (e: IOException) {
+                AppLog.e("Backup", "Export failed", e)
                 BackupState.Failure(BackupAction.EXPORT, BackupProblem.IO)
             }
         }
@@ -62,10 +65,13 @@ class BackupViewModel(
             _state.value = try {
                 val restored = BackupCodec.decode(files.read(uri))
                 settings.restore(restored)
+                AppLog.i("Backup", "Restore finished")
                 BackupState.Success(BackupAction.RESTORE)
             } catch (e: BackupException) {
+                AppLog.w("Backup", "Restore rejected: ${e.error}", e)
                 BackupState.Failure(BackupAction.RESTORE, e.error.toProblem())
             } catch (e: IOException) {
+                AppLog.e("Backup", "Restore could not read the file", e)
                 BackupState.Failure(BackupAction.RESTORE, BackupProblem.IO)
             }
         }

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.kurdishcalendar.KurdishCalendarApp
+import app.kurdishcalendar.core.diagnostics.AppLog
 import app.kurdishcalendar.core.events.EventDataException
 import app.kurdishcalendar.core.events.EventIndex
 import app.kurdishcalendar.data.events.EventRepository
@@ -31,10 +32,13 @@ class EventsViewModel(private val repository: EventRepository) : ViewModel() {
         viewModelScope.launch {
             _state.value = try {
                 val result = repository.load()
+                AppLog.i("Events", "Loaded ${result.events.size} entries, ${result.errors.size} skipped")
                 EventsState.Ready(EventIndex(result.events), result.errors.size)
             } catch (e: IOException) {
+                AppLog.e("Events", "Cannot read events file", e)
                 EventsState.Error("Cannot read events file: ${e.message}")
             } catch (e: EventDataException) {
+                AppLog.e("Events", "Events file is unusable", e)
                 EventsState.Error(e.message ?: "Invalid events file")
             }
         }

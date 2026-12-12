@@ -25,6 +25,8 @@ import app.kurdishcalendar.R
 import app.kurdishcalendar.core.date.KurdishMonth
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.ui.backup.BackupViewModel
+import app.kurdishcalendar.ui.diagnostics.DiagnosticsScreen
+import app.kurdishcalendar.ui.diagnostics.DiagnosticsViewModel
 import app.kurdishcalendar.ui.events.EventsViewModel
 import app.kurdishcalendar.ui.home.HomeScreen
 import app.kurdishcalendar.ui.i18n.ProvideAppLanguage
@@ -35,7 +37,7 @@ import app.kurdishcalendar.ui.theme.KurdishCalendarTheme
 import app.kurdishcalendar.ui.theme.paletteFor
 import java.time.LocalDate
 
-private enum class Screen { HOME, SETTINGS, SEARCH }
+private enum class Screen { HOME, SETTINGS, SEARCH, DIAGNOSTICS }
 
 /**
  * App root: applies the saved theme and language, shows a loading state until settings are read,
@@ -49,6 +51,8 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     val eventsViewModel: EventsViewModel = viewModel(factory = EventsViewModel.Factory)
     val backupViewModel: BackupViewModel = viewModel(factory = BackupViewModel.Factory)
     val backupState by backupViewModel.state.collectAsStateWithLifecycle()
+    val diagnosticsViewModel: DiagnosticsViewModel = viewModel(factory = DiagnosticsViewModel.Factory)
+    val lastCrash by diagnosticsViewModel.lastCrash.collectAsStateWithLifecycle()
     val eventsState by eventsViewModel.state.collectAsStateWithLifecycle()
 
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
@@ -71,7 +75,9 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
     LaunchedEffect(dark) { onSystemBarsDark(dark) }
 
     // Registered outside the localized context: BackHandler needs the original activity context.
-    BackHandler(enabled = loaded != null && screen != Screen.HOME) { screen = Screen.HOME }
+    BackHandler(enabled = loaded != null && screen != Screen.HOME) {
+        screen = if (screen == Screen.DIAGNOSTICS) Screen.SETTINGS else Screen.HOME
+    }
 
     KurdishCalendarTheme(current.theme) {
         ProvideAppLanguage(current.language) {
@@ -115,6 +121,13 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             },
                             onBack = { screen = Screen.HOME },
                         )
+                        Screen.DIAGNOSTICS -> DiagnosticsScreen(
+                            settings = current,
+                            eventsState = eventsState,
+                            lastCrash = lastCrash,
+                            onClear = diagnosticsViewModel::clearAll,
+                            onBack = { screen = Screen.SETTINGS },
+                        )
                         Screen.SETTINGS -> SettingsScreen(
                             settings = current,
                             saveFailed = saveFailed,
@@ -126,6 +139,7 @@ fun AppRoot(onSystemBarsDark: (Boolean) -> Unit) {
                             onExportBackup = { exportLauncher.launch("kurdish-calendar-backup-${LocalDate.now()}.json") },
                             onRestoreConfirmed = { restoreLauncher.launch(arrayOf("*/*")) },
                             onDismissBackupMessage = backupViewModel::dismiss,
+                            onOpenDiagnostics = { screen = Screen.DIAGNOSTICS },
                             onBack = { screen = Screen.HOME },
                         )
                     }

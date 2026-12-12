@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.kurdishcalendar.KurdishCalendarApp
+import app.kurdishcalendar.core.diagnostics.AppLog
 import app.kurdishcalendar.core.settings.AppLanguage
 import app.kurdishcalendar.core.settings.AppSettings
 import app.kurdishcalendar.core.settings.AppTheme
@@ -47,6 +48,7 @@ class SettingsViewModel(private val repository: SettingsRepository) : ViewModel(
                 write()
                 _saveFailed.value = false
             } catch (e: IOException) {
+                AppLog.e("Settings", "Saving a setting failed", e)
                 _saveFailed.value = true
             }
         }

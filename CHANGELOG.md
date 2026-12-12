@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0 - Error report (step 9)
+- Settings > Error report: a plain-text report (app version, device, settings summary, events status, last crash, recent log) with a one-tap copy button, refresh and clear.
+- In-memory log of the last 200 technical lines (events loading, skipped data entries, failed saves, backup problems); mirrored to Logcat.
+- Uncaught crashes are saved on the device and shown in the next report.
+- The report contains no personal data (favorites are counted, never listed) and nothing is sent anywhere.
+- 7 new unit tests (74 pure tests total).
+
 ## 0.9.0 - Backup and restore (step 8)
 - Settings: "save data to file" and "restore data from file" (language, theme, week start, Hijri adjustment, favorites) as one JSON file, through the system file picker (no storage permission).
 - Restore is all-or-nothing: the whole file is validated first; a confirmation asks before replacing current data; clear messages for wrong, damaged, too large or newer files.
