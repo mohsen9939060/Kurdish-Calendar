@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.0 - First stable release (step 11)
+- Everything from 0.2.0 to 0.11.0 is now considered stable: Kurdish, Gregorian and Hijri dates with moon phase, month grid, 49 events (29 source-checked), search, filters, favorites, five themes, Sorani and Kurmanji, backup and restore, error report and signed releases.
+- Contrast: the dark gray theme's error color is lighter so error messages pass WCAG AA on every surface; tests now cover error and secondary text on all surfaces.
+- New tests keep both languages complete (same strings, same arrays, same placeholders): 87 pure tests in total.
+- Manual rewritten for 1.0.0: overview, privacy, accessibility notes, known limits and FAQ.
+
 ## 0.11.0 - Release pipeline (step 10)
 - New workflow `release.yml`: pushing a tag like `v0.11.0` builds signed APKs (one per ABI plus universal), verifies their signatures, writes SHA256SUMS and creates a GitHub Release with the changelog section as notes.
 - Signing uses only GitHub Secrets (keystore as base64); normal builds need no secret and stay unsigned/debug.

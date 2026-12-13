@@ -14,8 +14,8 @@ android {
         // minSdk 26 = Android 8.0: java.time works without desugaring and adaptive icons are native.
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "0.11.0"
+        versionCode = 13
+        versionName = "1.0.0"
 
         // "owner/name" of the GitHub repository, passed by CI (-PgithubRepo=...). Empty for local builds,
         // which disables the "check for updates" button.

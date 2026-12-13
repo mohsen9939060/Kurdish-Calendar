@@ -78,7 +78,7 @@ private val Shaw = ThemePalette(
     surface = hsl(210f, 0.10f, 0.19f), onSurface = hsl(210f, 0.10f, 0.88f),
     surfaceVariant = hsl(210f, 0.10f, 0.24f), onSurfaceVariant = hsl(210f, 0.08f, 0.74f),
     outline = hsl(210f, 0.08f, 0.50f),
-    error = hsl(0f, 0.70f, 0.70f), onError = hsl(0f, 0.50f, 0.10f),
+    error = hsl(0f, 0.70f, 0.76f), onError = hsl(0f, 0.50f, 0.10f),
 )
 
 /** Custom theme: Zagros mountains at dusk, deep indigo with saffron accent. */
